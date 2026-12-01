@@ -33,6 +33,10 @@ import '../../features/profile/presentation/pages/users_page.dart';
 import '../../features/profile/presentation/pages/roles_permissions_page.dart';
 import '../../features/suppliers/presentation/pages/suppliers_page.dart';
 import '../../features/suppliers/presentation/pages/supplier_details_page.dart';
+import '../../features/suppliers/presentation/pages/edit_supplier_page.dart';
+import '../../features/orders/presentation/pages/create_sales_order_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
+import '../../features/profile/presentation/pages/legal_document_page.dart';
 
 class AppRouter {
   AppRouter._();
@@ -87,7 +91,7 @@ class AppRouter {
       case RouteNames.editSupplier:
         final supplier = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
-          builder: (_) => AddSupplierPage(supplier: supplier),
+          builder: (_) => EditSupplierPage(supplier: supplier),
         );
       case RouteNames.inventory:
         return MaterialPageRoute(builder: (_) => const InventoryPage());
@@ -105,6 +109,24 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const PurchaseOrdersPage());
       case RouteNames.createOrder:
         return MaterialPageRoute(builder: (_) => const CreateOrderPage());
+      case RouteNames.createSalesOrder:
+        return MaterialPageRoute(builder: (_) => const CreateSalesOrderPage());
+      case RouteNames.notifications:
+        return MaterialPageRoute(builder: (_) => const NotificationsPage());
+      case RouteNames.privacyPolicy:
+        return MaterialPageRoute(
+          builder: (_) => const LegalDocumentPage(
+            title: 'Privacy Policy',
+            content: LegalDocumentPage.privacyPolicyText,
+          ),
+        );
+      case RouteNames.termsConditions:
+        return MaterialPageRoute(
+          builder: (_) => const LegalDocumentPage(
+            title: 'Terms & Conditions',
+            content: LegalDocumentPage.termsConditionsText,
+          ),
+        );
       case RouteNames.reports:
         return MaterialPageRoute(builder: (_) => const ReportsPage());
       case RouteNames.reportDetails:

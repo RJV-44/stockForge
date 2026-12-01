@@ -1,37 +1,13 @@
-# StockForge — Remaining Files & Incomplete Implementations Audit
+# StockForge — Remaining Files & Incomplete Implementations
 
-> **Audited Workspace:** `d:\flutter_projects\new`  
-> **Test Status Verified:** `flutter test --no-pub` -> **29/29 tests passing** (`test/unit/` & `test/widget/`).  
-> **Firebase Status:** Connected to project `stockforgeeee` (`lib/firebase_options.dart`, `firestore.rules`, `firestore.indexes.json` deployed; live database seeding via `tool/seed_firestore.mjs` still requires `serviceAccountKey.json`).
-
----
-
-## 1. What Has Already Been Completed
-
-- **Core Services & State Wiring (`lib/`):**
-  - `lib/app/app.dart` (`MultiProvider` with `AppSession` & `FirestoreService`)
-  - `lib/app/app_session.dart`
-  - `lib/core/services/firestore_service.dart` (CRUD + `adjustStock` transaction)
-  - `lib/core/services/storage_service.dart` (`PersistentStorageService` via `shared_preferences`, `SecureStorageService` via `flutter_secure_storage`)
-  - `lib/core/services/export_service.dart` (`exportCsv` & `exportPdf`)
-  - `lib/core/services/firebase_seed_service.dart` + `tool/seed_firestore.mjs`
-- **Firebase Auth & Persistence Wiring:**
-  - `SplashPage` checks `FirebaseAuth.instance.currentUser`
-  - `LoginPage` uses `AuthRepositoryImpl` + `PersistentStorageService` (`remembered_email`)
-  - `ForgotPasswordPage` & `ResetPasswordPage` integrate `FirebaseAuth`
-  - `SettingsPage` persists language, currency (`USD`), and notification toggles via `PersistentStorageService`
-- **Partial Firestore Write Wiring:**
-  - `AddProductPage`, `AddCustomerPage`, `AddSupplierPage` (supports edit via `RouteNames.editSupplier`), `CreateOrderPage`, `StockAdjustmentPage`, `ProductSelector`, `WarehouseSelector`, `RolesPermissionsPage` (save), `InvoiceDetailsPage` (mark paid + PDF export), `ReportDetailsPage` (CSV export)
-- **Fixed Bugs & Docs:**
-  - `ProductDetailsPage` rebuilt for Product Details (no longer shows Purchase Order UI) and accepts `product` argument
-  - `ReportsPage` routes updated to `RouteNames.reportDetails`, `RouteNames.suppliers`, `RouteNames.customers`, `RouteNames.invoices`, and search filtering added
-  - `README.md` merge conflict resolved; `SRS_DOCUMENT.md` & `WIDGETS_GUIDE.md` added
+> **Workspace:** `d:\flutter_projects\new`  
+> **Scope:** Lists only the **remaining missing files** and **incomplete existing files** needed for full completion.
 
 ---
 
-## 2. Remaining Missing Files to Create
+## 1. Remaining Missing Files to Create
 
-### 2.1 Domain & Data Layers (Missing in 9 of 10 Feature Modules)
+### 1.1 Domain & Data Layers (Missing in 9 of 10 Feature Modules)
 Only `lib/features/auth/` has `domain/` and `data/` layers. All other modules write raw `Map<String, dynamic>` directly or rely on hardcoded UI maps.
 
 | Module | Remaining Files to Create | Purpose |
@@ -48,7 +24,7 @@ Only `lib/features/auth/` has `domain/` and `data/` layers. All other modules wr
 
 ---
 
-### 2.2 Missing UI Pages & Core Services
+### 1.2 Missing UI Pages & Core Services
 - [ ] `lib/features/suppliers/presentation/pages/edit_supplier_page.dart` — Dedicated Edit Supplier screen (currently `RouteNames.editSupplier` reuses `AddSupplierPage`).
 - [ ] `lib/features/orders/presentation/pages/create_sales_order_page.dart` — Create Sales Order form (currently `CreateOrderPage` only creates Purchase Orders).
 - [ ] `lib/features/notifications/presentation/pages/notifications_page.dart` — Low-stock & order alerts screen for the notification bell buttons on `DashboardPage` and `InventoryPage`.
@@ -58,7 +34,7 @@ Only `lib/features/auth/` has `domain/` and `data/` layers. All other modules wr
 
 ---
 
-### 2.3 Missing Asset Files
+### 1.3 Missing Asset Files
 Declared in `lib/core/constants/asset_constants.dart` and `pubspec.yaml`, but missing on disk (folders currently contain only `.gitkeep`):
 - [ ] `assets/images/placeholders/placeholder.png` (referenced in `SupplierDetailsPage` line 601)
 - [ ] `assets/images/onboarding/onboarding1.png` (referenced in `AssetConstants.onboarding1`)
@@ -67,12 +43,12 @@ Declared in `lib/core/constants/asset_constants.dart` and `pubspec.yaml`, but mi
 
 ---
 
-### 2.4 Missing Firebase Key (for Live DB Seeding)
+### 1.4 Missing Firebase Key (for Live DB Seeding)
 - [ ] `serviceAccountKey.json` *(gitignored)* — Required to run `node tool/seed_firestore.mjs` and populate all 14 Firestore collections in project `stockforgeeee`.
 
 ---
 
-### 2.5 Missing / Remaining Test Files
+### 1.5 Missing / Remaining Test Files
 Currently `test/` only has `email_service_test.dart`, `user_test.dart`, and 5 static widget test files (`dashboard_page_test.dart`, `figma_screens_test.dart`, `login_page_test.dart`, `otp_verification_page_test.dart`, `splash_page_test.dart`):
 - [ ] `test/unit/validators_test.dart` & `test/unit/formatters_test.dart`
 - [ ] `test/unit/firestore_service_test.dart` & `test/unit/export_service_test.dart`
@@ -83,9 +59,9 @@ Currently `test/` only has `email_service_test.dart`, `user_test.dart`, and 5 st
 
 ---
 
-## 3. Existing Files That Still Need Completion / Fixes
+## 2. Existing Files That Still Need Completion / Fixes
 
-### 3.1 Existing Pages Still Using Hardcoded Mock Data (Not Reading from Firestore Yet)
+### 2.1 Existing Pages Still Using Hardcoded Mock Data (Not Reading from Firestore Yet)
 Even though `FirestoreService` exists, **no list or detail page currently reads from Firestore** (only `ProductSelector` and `WarehouseSelector` stream from Firestore):
 - [ ] `lib/features/dashboard/presentation/pages/dashboard_page.dart` — Hardcoded `'Khush Dobariya'`, KPIs, low-stock alerts, static `_SalesChartPainter`, recent orders; empty bell `onPressed: () {}` (line 160).
 - [ ] `lib/features/products/presentation/pages/products_page.dart` — Hardcoded `_products`; `_searchController` does not filter `_products`; AppBar search (line 115) & Filter (line 193) are `() {}`; Edit button does not pass `product` argument (line 382).
@@ -111,12 +87,12 @@ Even though `FirestoreService` exists, **no list or detail page currently reads 
 - [ ] `lib/features/profile/presentation/pages/roles_permissions_page.dart` — Loads hardcoded `_permissions` instead of fetching from `roles/{role}`; AppBar icon is `() {}` (line 113).
 - [ ] `lib/features/profile/presentation/pages/settings_page.dart` — `"Privacy Policy"` & `"Terms & Conditions"` are `() {}` (line 434); Logout does not call `FirebaseAuth.instance.signOut()` or `AppSession.signOut()`.
 
-### 3.2 Schema Field Alignment Fixes Needed
+### 2.2 Schema Field Alignment Fixes Needed
 - [ ] `lib/features/orders/presentation/pages/create_order_page.dart` — Writes `lineItems`, `expectedDelivery`, `discount`, `tax` instead of `items`, `expectedDeliveryDate`, `discountAmount`, `taxAmount` defined in `FIREBASE_DATABASE_SCHEMA.md` & `tool/seed_firestore.mjs`.
 - [ ] `lib/core/services/firestore_service.dart` (`adjustStock`) — Writes `previousProductStock`/`newProductStock`/`performedBy` vs `previousQty`/`newQty`/`adjustedByUserId` in `FIREBASE_DATABASE_SCHEMA.md`.
 - [ ] `lib/features/reports/presentation/pages/invoice_details_page.dart` — Uses doc ID `'INV-2023-001'` and `'paymentStatus': 'Paid'` instead of dynamic invoice ID and `'status': 'Paid'`.
 
-### 3.3 Platform & Release Configuration Files
+### 2.3 Platform & Release Configuration Files
 - [ ] `android/app/build.gradle.kts` — Replace `com.example.hardware_management_system` `applicationId`/`namespace` and debug `signingConfig` on `release` builds.
 - [ ] `ios/Runner/Info.plist` & `ios/Runner.xcodeproj/project.pbxproj` — Update `CFBundleDisplayName` to `StockForge` and production bundle ID.
 - [ ] Native launcher icons & splash screen assets for Android, iOS, and Windows.

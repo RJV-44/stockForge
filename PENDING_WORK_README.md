@@ -1,46 +1,31 @@
-# StockForge — Pending Work README, Step-by-Step How-To Guide & Checklist
+# StockForge — Remaining Work README, Step-by-Step How-To Guide & Checklist
 
 > **Project Root:** `d:\flutter_projects\new`  
 > **Firebase Project:** `stockforgeeee`  
-> **Current Verified Test Status:** `flutter test --no-pub` -> **29/29 tests passing**  
+> **Scope:** Only remaining pending tasks, checklist items, and step-by-step implementation guides.  
 > **Related Docs:** [REMAINING_FILES.md](file:///d:/flutter_projects/new/REMAINING_FILES.md) | [FIREBASE_DATABASE_SCHEMA.md](file:///d:/flutter_projects/new/FIREBASE_DATABASE_SCHEMA.md) | [SRS_DOCUMENT.md](file:///d:/flutter_projects/new/SRS_DOCUMENT.md) | [WIDGET_TREES.md](file:///d:/flutter_projects/new/WIDGET_TREES.md)
 
 ---
 
-## 1. Current Project Status (What Is Done vs. Pending)
+## 1. Remaining Work Master Checklist
 
-### Master Progress Checklist
-
-#### Infrastructure & Firebase Connection
-- [x] Register Flutter platforms (`android`, `ios`, `web`, `windows`) in `stockforgeeee` (`lib/firebase_options.dart`)
-- [x] Add `firebase_core`, `cloud_firestore`, `firebase_auth`, `provider`, `shared_preferences`, `flutter_secure_storage`, `pdf`, `printing`, `csv`, `share_plus` to `pubspec.yaml`
-- [x] Initialize Firebase in `lib/main.dart` and provide `AppSession` + `FirestoreService` in `lib/app/app.dart`
-- [x] Deploy `firestore.rules` and `firestore.indexes.json` to `stockforgeeee`
-- [x] Create `PersistentStorageService`, `SecureStorageService`, `ExportService`, `FirestoreService`, and `FirebaseSeedService`
+### Infrastructure & Firebase
 - [ ] Enable **Email/Password** in Firebase Auth and seed all 14 Firestore collections (`tool/seed_firestore.mjs`)
 - [ ] Fix Firestore field-name mismatches in `CreateOrderPage`, `InvoiceDetailsPage`, and `FirestoreService.adjustStock`
 
-#### Authentication & User Session
-- [x] Check Firebase Auth session on `SplashPage`
-- [x] Wire `LoginPage` to `AuthRepositoryImpl` + `PersistentStorageService` (`remembered_email`)
-- [x] Wire `ForgotPasswordPage` & `ResetPasswordPage` to `FirebaseAuth`
-- [x] Wire `ProfilePage` Logout to `FirebaseAuth.instance.signOut()`
+### Authentication & User Session
 - [ ] Wire `ProfilePage` `"Save Changes"` and `"Change Password"` to Firebase Auth + `users/{uid}`
 - [ ] Fix `SettingsPage` Logout to also sign out of `AppSession` / `FirebaseAuth`
 - [ ] Create your first Admin user in Firebase Auth + `users/{uid}` in Firestore
 
-#### Business Features (Reads, Updates, Deletes, Search & Filters)
-- [x] Rebuild `ProductDetailsPage` to show product UI and accept `product` argument
-- [x] Fix `ReportsPage` route targets & search filtering
-- [x] Wire `SettingsPage` persistence (`shared_preferences`)
-- [x] Wire Firestore creates/writes on `AddProductPage`, `AddCustomerPage`, `AddSupplierPage`, `CreateOrderPage`, `StockAdjustmentPage`, `RolesPermissionsPage` (save), `InvoiceDetailsPage` (mark paid + PDF), `ReportDetailsPage` (CSV)
+### Business Features (Reads, Updates, Deletes, Search & Filters)
 - [ ] Wire **Firestore Reads (`StreamBuilder`)** across all list & detail pages (currently 16+ pages still use hardcoded lists)
 - [ ] Wire **Edit & Delete** actions (`EditProductPage`, `EditCustomerPage`, `EditSupplierPage`, `CustomerDetailsPage`, `SupplierDetailsPage`, `OrderDetailsPage`, `SalesOrderDetailsPage`, `UsersPage`)
 - [ ] Wire the 4 non-filtering search inputs (`ProductsPage`, `InventoryPage`, `OrdersPage`, `PurchaseOrdersPage`) + AppBar search & filter buttons
 - [ ] Wire empty `() {}` callbacks (notification bells, overflow menus, Privacy Policy / Terms)
 - [ ] Build `RbacService` to enforce role permissions from Firestore `roles/{role}`
 
-#### Architecture, Assets, Testing & Release
+### Architecture, Assets, Testing & Release
 - [ ] Create `domain/` & `data/` layers (entities, models, repositories) for the 9 feature modules outside `auth`
 - [ ] Add missing asset files (`placeholder.png`, `onboarding1.png`) or clean up unused declarations in `pubspec.yaml`
 - [ ] Unify currency formatting (`\$` vs `₹`) using `SettingsPage` currency preference

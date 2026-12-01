@@ -25,6 +25,10 @@ class RouteNames {
   static const String salesOrderDetails = '/orders/sales-details';
   static const String purchaseOrders = '/orders/purchase';
   static const String createOrder = '/orders/create';
+  static const String createSalesOrder = '/orders/sales/create';
+  static const String notifications = '/notifications';
+  static const String privacyPolicy = '/legal/privacy-policy';
+  static const String termsConditions = '/legal/terms-conditions';
   static const String reports = '/reports';
   static const String reportDetails = '/reports/details';
   static const String invoiceDetails = '/invoices/details';
