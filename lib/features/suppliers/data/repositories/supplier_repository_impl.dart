@@ -5,7 +5,9 @@ import '../models/supplier_model.dart';
 
 class SupplierRepositoryImpl implements SupplierRepository {
   SupplierRepositoryImpl({required FirestoreService firestoreService})
-    : _firestoreService = firestoreService;
+    : this._(firestoreService);
+
+  SupplierRepositoryImpl._(this._firestoreService);
 
   final FirestoreService _firestoreService;
 

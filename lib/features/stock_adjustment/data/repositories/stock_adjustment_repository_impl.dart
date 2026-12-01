@@ -5,7 +5,9 @@ import '../models/stock_adjustment_model.dart';
 
 class StockAdjustmentRepositoryImpl implements StockAdjustmentRepository {
   StockAdjustmentRepositoryImpl({required FirestoreService firestoreService})
-    : _firestoreService = firestoreService;
+    : this._(firestoreService);
+
+  StockAdjustmentRepositoryImpl._(this._firestoreService);
 
   final FirestoreService _firestoreService;
 

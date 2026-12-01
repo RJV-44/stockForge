@@ -7,7 +7,9 @@ import '../models/sales_order_model.dart';
 
 class OrderRepositoryImpl implements OrderRepository {
   OrderRepositoryImpl({required FirestoreService firestoreService})
-    : _firestoreService = firestoreService;
+    : this._(firestoreService);
+
+  OrderRepositoryImpl._(this._firestoreService);
 
   final FirestoreService _firestoreService;
 

@@ -19,18 +19,17 @@
 - [ ] Create your first Admin user in Firebase Auth + `users/{uid}` in Firestore
 
 ### Business Features (Reads, Updates, Deletes, Search & Filters)
-- [ ] Wire **Firestore Reads (`StreamBuilder`)** across all list & detail pages (currently 16+ pages still use hardcoded lists)
-- [ ] Wire **Edit & Delete** actions (`EditProductPage`, `EditCustomerPage`, `EditSupplierPage`, `CustomerDetailsPage`, `SupplierDetailsPage`, `OrderDetailsPage`, `SalesOrderDetailsPage`, `UsersPage`)
+- [ ] Wire **Firestore Reads (`StreamBuilder`)** across all list & detail pages (currently 16+ pages still use hardcoded lists) using the new repositories (`ProductRepository`, `CustomerRepository`, `SupplierRepository`, `InventoryRepository`, `OrderRepository`, `ReportRepository`, `DashboardRepository`, `ProfileRepository`)
+- [ ] Wire **Edit & Delete** actions (`EditProductPage`, `EditCustomerPage`, `CustomerDetailsPage`, `SupplierDetailsPage`, `OrderDetailsPage`, `SalesOrderDetailsPage`, `UsersPage`)
 - [ ] Wire the 4 non-filtering search inputs (`ProductsPage`, `InventoryPage`, `OrdersPage`, `PurchaseOrdersPage`) + AppBar search & filter buttons
-- [ ] Wire empty `() {}` callbacks (notification bells, overflow menus, Privacy Policy / Terms)
-- [ ] Build `RbacService` to enforce role permissions from Firestore `roles/{role}`
+- [ ] Wire empty `() {}` callbacks to existing routes (`RouteNames.notifications`, `RouteNames.privacyPolicy`, `RouteNames.termsConditions`, `RouteNames.createSalesOrder`) and overflow menus
+- [ ] Wire `RbacService` into UI routes/buttons to enforce role permissions from Firestore `roles/{role}`
 
-### Architecture, Assets, Testing & Release
-- [ ] Create `domain/` & `data/` layers (entities, models, repositories) for the 9 feature modules outside `auth`
-- [ ] Add missing asset files (`placeholder.png`, `onboarding1.png`) or clean up unused declarations in `pubspec.yaml`
-- [ ] Unify currency formatting (`\$` vs `₹`) using `SettingsPage` currency preference
-- [ ] Add unit tests, CRUD widget tests, and full-flow `integration_test/app_test.dart`
-- [ ] Configure production Android `applicationId`, release signing, iOS bundle ID, and launcher icons
+### Assets, Testing & Release
+- [ ] Populate or remove unused `.gitkeep` folders in `assets/icons/*` & `assets/images/products/` in `pubspec.yaml`
+- [ ] Wire `CurrencyService` into `SettingsPage` and all price displays across Dashboard, Products, Orders, and Invoices
+- [ ] Add repository unit tests (`test/unit/repositories/`) and Firestore-backed CRUD widget tests
+- [ ] Configure production Android `applicationId`, release signing, iOS bundle ID + `GoogleServiceInfo.plist`, and launcher icons
 
 ---
 

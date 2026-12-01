@@ -11,8 +11,9 @@ class RbacService extends ChangeNotifier {
   RbacService({
     FirestoreService? firestoreService,
     FirebaseAuth? firebaseAuth,
-  }) : _firestoreService = firestoreService,
-       _firebaseAuth = firebaseAuth;
+  }) : this._internal(firestoreService, firebaseAuth);
+
+  RbacService._internal(this._firestoreService, this._firebaseAuth);
 
   final FirestoreService? _firestoreService;
   final FirebaseAuth? _firebaseAuth;

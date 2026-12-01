@@ -7,7 +7,9 @@ import '../models/role_permission_model.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {
   ProfileRepositoryImpl({required FirestoreService firestoreService})
-    : _firestoreService = firestoreService;
+    : this._(firestoreService);
+
+  ProfileRepositoryImpl._(this._firestoreService);
 
   final FirestoreService _firestoreService;
 
@@ -38,7 +40,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }) {
     return _firestoreService.update('users', uid, {
       'name': name,
-      if (phone != null) 'phone': phone,
+      'phone': ?phone,
     });
   }
 

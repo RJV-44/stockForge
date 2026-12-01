@@ -5,7 +5,9 @@ import '../models/dashboard_stats_model.dart';
 
 class DashboardRepositoryImpl implements DashboardRepository {
   DashboardRepositoryImpl({required FirestoreService firestoreService})
-    : _firestoreService = firestoreService;
+    : this._(firestoreService);
+
+  DashboardRepositoryImpl._(this._firestoreService);
 
   final FirestoreService _firestoreService;
 

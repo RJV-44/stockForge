@@ -5,7 +5,9 @@ import '../models/customer_model.dart';
 
 class CustomerRepositoryImpl implements CustomerRepository {
   CustomerRepositoryImpl({required FirestoreService firestoreService})
-    : _firestoreService = firestoreService;
+    : this._(firestoreService);
+
+  CustomerRepositoryImpl._(this._firestoreService);
 
   final FirestoreService _firestoreService;
 

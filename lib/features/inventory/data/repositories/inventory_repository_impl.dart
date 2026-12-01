@@ -7,7 +7,9 @@ import '../models/warehouse_model.dart';
 
 class InventoryRepositoryImpl implements InventoryRepository {
   InventoryRepositoryImpl({required FirestoreService firestoreService})
-    : _firestoreService = firestoreService;
+    : this._(firestoreService);
+
+  InventoryRepositoryImpl._(this._firestoreService);
 
   final FirestoreService _firestoreService;
 

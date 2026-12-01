@@ -8,7 +8,9 @@ import '../models/invoice_model.dart';
 
 class ReportRepositoryImpl implements ReportRepository {
   ReportRepositoryImpl({required FirestoreService firestoreService})
-    : _firestoreService = firestoreService;
+    : this._(firestoreService);
+
+  ReportRepositoryImpl._(this._firestoreService);
 
   final FirestoreService _firestoreService;
 

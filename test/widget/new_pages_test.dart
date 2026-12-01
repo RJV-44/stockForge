@@ -15,9 +15,9 @@ void main() {
           supplier: {
             'id': 'sup_001',
             'name': 'Global Hardware Solutions',
-            'contactPerson': 'John Doe',
+            'contactPerson': 'Jane Smith',
             'phone': '+1 555 012 3456',
-            'email': 'john@globalhw.com',
+            'email': 'jane@globalhw.com',
           },
         ),
       ),
@@ -25,7 +25,7 @@ void main() {
 
     expect(find.text('Edit Supplier'), findsOneWidget);
     expect(find.text('Global Hardware Solutions'), findsOneWidget);
-    expect(find.text('John Doe'), findsOneWidget);
+    expect(find.text('Jane Smith'), findsOneWidget);
   });
 
   testWidgets('LegalDocumentPage renders title and legal text', (
