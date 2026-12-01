@@ -35,6 +35,21 @@ class FirestoreService {
     return snapshot.docs.map((doc) => {'id': doc.id, ...doc.data()}).toList();
   }
 
+  Future<Map<String, dynamic>?> getById(String collectionName, String id) async {
+    final doc = await _firestore.collection(collectionName).doc(id).get();
+    final data = doc.data();
+    if (!doc.exists || data == null) return null;
+    return {'id': doc.id, ...data};
+  }
+
+  Stream<Map<String, dynamic>?> watchDoc(String collectionName, String id) {
+    return _firestore.collection(collectionName).doc(id).snapshots().map((doc) {
+      final data = doc.data();
+      if (!doc.exists || data == null) return null;
+      return {'id': doc.id, ...data};
+    });
+  }
+
   Future<String> create(
     String collectionName,
     Map<String, dynamic> data, {

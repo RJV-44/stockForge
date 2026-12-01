@@ -31,11 +31,9 @@ class ReportRepositoryImpl implements ReportRepository {
 
   @override
   Future<ReportSummary> getReportSummary(String reportType) async {
-    final statsDoc = await _firestoreService
-        .collection('dashboard_stats')
-        .doc('global')
-        .get();
-    final stats = statsDoc.data() ?? const <String, dynamic>{};
+    final stats =
+        await _firestoreService.getById('dashboard_stats', 'global') ??
+        const <String, dynamic>{};
 
     final products = await _firestoreService.list('products', limit: 200);
     final categoryRevenue = <String, double>{};

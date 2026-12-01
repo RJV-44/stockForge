@@ -26,10 +26,9 @@ class SupplierRepositoryImpl implements SupplierRepository {
 
   @override
   Future<Supplier?> getSupplierById(String id) async {
-    final doc = await _firestoreService.collection('suppliers').doc(id).get();
-    final data = doc.data();
-    if (!doc.exists || data == null) return null;
-    return SupplierModel.fromMap(data, id: doc.id);
+    final data = await _firestoreService.getById('suppliers', id);
+    if (data == null) return null;
+    return SupplierModel.fromMap(data, id: id);
   }
 
   @override

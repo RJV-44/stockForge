@@ -23,25 +23,16 @@ class DashboardRepositoryImpl implements DashboardRepository {
 
   @override
   Stream<DashboardStats> watchSummary() {
-    return _firestoreService
-        .collection('dashboard_stats')
-        .doc('global')
-        .snapshots()
-        .map((doc) {
-          final data = doc.data();
-          if (!doc.exists || data == null) return _emptyStats;
-          return DashboardStatsModel.fromMap(data);
-        });
+    return _firestoreService.watchDoc('dashboard_stats', 'global').map((data) {
+      if (data == null) return _emptyStats;
+      return DashboardStatsModel.fromMap(data);
+    });
   }
 
   @override
   Future<DashboardStats> getSummary() async {
-    final doc = await _firestoreService
-        .collection('dashboard_stats')
-        .doc('global')
-        .get();
-    final data = doc.data();
-    if (!doc.exists || data == null) return _emptyStats;
+    final data = await _firestoreService.getById('dashboard_stats', 'global');
+    if (data == null) return _emptyStats;
     return DashboardStatsModel.fromMap(data);
   }
 }

@@ -13,17 +13,15 @@ class StockAdjustmentRepositoryImpl implements StockAdjustmentRepository {
 
   @override
   Stream<List<StockAdjustment>> watchHistory({String? productId}) {
-    var query = _firestoreService
-        .collection('stock_adjustments')
-        .orderBy('createdAt', descending: true);
-    if (productId != null && productId.isNotEmpty) {
-      query = query.where('productId', isEqualTo: productId);
-    }
-    return query.snapshots().map(
-      (snap) => snap.docs
-          .map((doc) => StockAdjustmentModel.fromMap(doc.data(), id: doc.id))
-          .toList(),
-    );
+    return _firestoreService
+        .watch('stock_adjustments', orderBy: 'createdAt')
+        .map((docs) {
+          final items = docs
+              .map((doc) => StockAdjustmentModel.fromMap(doc))
+              .toList();
+          if (productId == null || productId.isEmpty) return items;
+          return items.where((item) => item.productId == productId).toList();
+        });
   }
 
   @override

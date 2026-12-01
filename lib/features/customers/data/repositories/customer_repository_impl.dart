@@ -26,10 +26,9 @@ class CustomerRepositoryImpl implements CustomerRepository {
 
   @override
   Future<Customer?> getCustomerById(String id) async {
-    final doc = await _firestoreService.collection('customers').doc(id).get();
-    final data = doc.data();
-    if (!doc.exists || data == null) return null;
-    return CustomerModel.fromMap(data, id: doc.id);
+    final data = await _firestoreService.getById('customers', id);
+    if (data == null) return null;
+    return CustomerModel.fromMap(data, id: id);
   }
 
   @override

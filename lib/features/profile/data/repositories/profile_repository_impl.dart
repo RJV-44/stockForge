@@ -47,13 +47,10 @@ class ProfileRepositoryImpl implements ProfileRepository {
   @override
   Stream<RolePermission?> watchRolePermissions(String roleId) {
     return _firestoreService
-        .collection('roles')
-        .doc(roleId.toLowerCase())
-        .snapshots()
-        .map((doc) {
-          final data = doc.data();
-          if (!doc.exists || data == null) return null;
-          return RolePermissionModel.fromMap(data, id: doc.id);
+        .watchDoc('roles', roleId.toLowerCase())
+        .map((data) {
+          if (data == null) return null;
+          return RolePermissionModel.fromMap(data, id: roleId.toLowerCase());
         });
   }
 
@@ -67,12 +64,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
 
   @override
   Future<AppSettings> getSettings(String uid) async {
-    final doc = await _firestoreService
-        .collection('app_settings')
-        .doc(uid)
-        .get();
-    final data = doc.data();
-    if (!doc.exists || data == null) return const AppSettings();
+    final data = await _firestoreService.getById('app_settings', uid);
+    if (data == null) return const AppSettings();
     return AppSettings.fromMap(data);
   }
 

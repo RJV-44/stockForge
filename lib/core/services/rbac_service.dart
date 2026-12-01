@@ -43,15 +43,12 @@ class RbacService extends ChangeNotifier {
       return;
     }
 
-    final userDoc = await firestore.collection('users').doc(uid).get();
-    final userRole = (userDoc.data()?['role'] as String?) ?? 'Staff';
-    final roleDoc = await firestore
-        .collection('roles')
-        .doc(userRole.toLowerCase())
-        .get();
+    final userData = await firestore.getById('users', uid);
+    final userRole = (userData?['role'] as String?) ?? 'Staff';
+    final roleData = await firestore.getById('roles', userRole.toLowerCase());
 
     final rawPerms =
-        roleDoc.data()?['permissions'] as Map<String, dynamic>? ?? const {};
+        roleData?['permissions'] as Map<String, dynamic>? ?? const {};
     _role = userRole;
     _permissions = rawPerms.map((key, value) => MapEntry(key, value == true));
     _isLoaded = true;
