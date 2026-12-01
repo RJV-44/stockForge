@@ -121,8 +121,12 @@ void main() {
     await tester.pumpAndSettle();
 
     // Submit
-    await tester.ensureVisible(find.text('Create Sales Order'));
-    await tester.tap(find.text('Create Sales Order'));
+    final submitButton = find.widgetWithText(
+      ElevatedButton,
+      'Create Sales Order',
+    );
+    await tester.ensureVisible(submitButton);
+    await tester.tap(submitButton);
     await tester.pump();
 
     final saved = await fakeFirestore.list('sales_orders');

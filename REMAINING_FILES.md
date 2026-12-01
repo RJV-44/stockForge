@@ -5,19 +5,9 @@
 
 ---
 
-## 1. Remaining External / Optional Files
+## 1. Remaining External Credentials (User Action Required)
 
-### 1.1 Remaining Asset Artwork (Optional Custom Icons / Product Photos)
-Folders declared in `pubspec.yaml` that still contain only `.gitkeep` (app currently uses Material `Icons` where custom SVGs/photos are absent):
-- [ ] `assets/images/products/*` *(optional product thumbnail images, or remove unused declaration in `pubspec.yaml`)*
-- [ ] `assets/icons/common/*`, `navigation/*`, `orders/*`, `products/*`, `reports/*` *(optional SVG icons, or remove unused declarations in `pubspec.yaml`)*
-
-### 1.2 Missing Firebase Key (for Live DB Seeding)
 - [ ] `serviceAccountKey.json` *(gitignored, download from Firebase Console -> Project Settings -> Service accounts)* — Required to run `node tool/seed_firestore.mjs` and populate all 14 Firestore collections in project `stockforgeeee`.
-
-### 1.3 Remaining Repository Mock & Firestore-Wired Tests
-- [ ] `test/unit/repositories/*_test.dart` — Mocked Firestore unit tests for `DashboardRepositoryImpl`, `ProductRepositoryImpl`, `CustomerRepositoryImpl`, `SupplierRepositoryImpl`, `InventoryRepositoryImpl`, `StockAdjustmentRepositoryImpl`, `OrderRepositoryImpl`, `ReportRepositoryImpl`, `ProfileRepositoryImpl`.
-- [ ] `test/widget/crud_flows_test.dart` — Search/filter, delete confirmation, and Firestore-backed widget tests once Section 2 UI wiring is complete.
 
 ---
 

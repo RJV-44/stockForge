@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -127,7 +128,9 @@ class _CreateSalesOrderPageState extends State<CreateSalesOrderPage> {
         'grandTotal': grandTotal,
         'invoiceId': '',
         'notes': _notesController.text.trim(),
-        'createdBy': FirebaseAuth.instance.currentUser?.uid ?? '',
+        'createdBy': Firebase.apps.isNotEmpty
+            ? FirebaseAuth.instance.currentUser?.uid ?? ''
+            : '',
       });
       if (!mounted) return;
       Helpers.showSnackBar(context, 'Sales order created successfully');
