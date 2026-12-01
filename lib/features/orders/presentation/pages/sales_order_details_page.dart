@@ -69,8 +69,11 @@ class _SalesOrderDetailsPageState extends State<SalesOrderDetailsPage> {
                   width: 34,
                   height: 34,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const Icon(Icons.person, size: 20, color: Color(0xFF475569)),
+                  errorBuilder: (context, error, stackTrace) => const Icon(
+                    Icons.person,
+                    size: 20,
+                    color: Color(0xFF475569),
+                  ),
                 ),
               ),
             ),
@@ -91,10 +94,7 @@ class _SalesOrderDetailsPageState extends State<SalesOrderDetailsPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: const Color(0xB2BDCABF),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0xB2BDCABF), width: 1.0),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -320,10 +320,7 @@ class _SalesOrderDetailsPageState extends State<SalesOrderDetailsPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: const Color(0xB2BDCABF),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0xB2BDCABF), width: 1.0),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -588,11 +585,7 @@ class _SalesOrderDetailsPageState extends State<SalesOrderDetailsPage> {
   Widget _buildDivider() {
     return const Padding(
       padding: EdgeInsets.symmetric(vertical: 10),
-      child: Divider(
-        height: 1,
-        thickness: 1,
-        color: Color(0xFFE5E7EB),
-      ),
+      child: Divider(height: 1, thickness: 1, color: Color(0xFFE5E7EB)),
     );
   }
 }

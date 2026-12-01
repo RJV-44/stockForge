@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_typography.dart';
+import '../../../../core/constants/app_constants.dart';
+import '../../../../core/services/storage_service.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -13,11 +15,65 @@ class SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<SettingsPage> {
   int _currentIndex = 4;
   String _selectedLanguage = 'English (US)';
-  String _selectedCurrency = 'Doller';
+  String _selectedCurrency = 'USD';
 
   bool _orderNotifications = true;
   bool _deliveryNotifications = true;
   bool _inventoryAlerts = false;
+
+  final StorageService _storage = PersistentStorageService();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
+
+  Future<void> _loadSettings() async {
+    final language = await _storage.getString('settings_language');
+    final currency = await _storage.getString('settings_currency');
+    final orderNotifications = await _storage.getString(
+      'settings_order_notifications',
+    );
+    final deliveryNotifications = await _storage.getString(
+      'settings_delivery_notifications',
+    );
+    final inventoryAlerts = await _storage.getString(
+      'settings_inventory_alerts',
+    );
+    if (!mounted) return;
+    setState(() {
+      if (language != null) _selectedLanguage = language;
+      if (currency != null) _selectedCurrency = currency;
+      _orderNotifications = orderNotifications != 'false';
+      _deliveryNotifications = deliveryNotifications != 'false';
+      _inventoryAlerts = inventoryAlerts == 'true';
+    });
+  }
+
+  Future<void> _saveSettings() async {
+    await _storage.setString('settings_language', _selectedLanguage);
+    await _storage.setString('settings_currency', _selectedCurrency);
+    await _storage.setString(
+      'settings_order_notifications',
+      _orderNotifications.toString(),
+    );
+    await _storage.setString(
+      'settings_delivery_notifications',
+      _deliveryNotifications.toString(),
+    );
+    await _storage.setString(
+      'settings_inventory_alerts',
+      _inventoryAlerts.toString(),
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Settings saved successfully'),
+        duration: Duration(seconds: 2),
+      ),
+    );
+  }
 
   void _onNavigationTap(int index) {
     if (index == _currentIndex) return;
@@ -88,7 +144,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 _buildDropdownField(
                   label: 'Default Currency',
                   value: _selectedCurrency,
-                  items: const ['Doller', 'EUR', 'INR', 'GBP'],
+                  items: const ['USD', 'EUR', 'INR', 'GBP'],
                   onChanged: (val) {
                     if (val != null) setState(() => _selectedCurrency = val);
                   },
@@ -145,7 +201,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       ),
                     ),
                     Text(
-                      'v2.4.0',
+                      AppConstants.appVersion,
                       style: TextStyle(
                         fontFamily: AppTypography.primaryFont,
                         fontSize: 13,
@@ -209,14 +265,7 @@ class _SettingsPageState extends State<SettingsPage> {
               width: double.infinity,
               height: 48,
               child: ElevatedButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Settings saved successfully'),
-                      duration: Duration(seconds: 2),
-                    ),
-                  );
-                },
+                onPressed: _saveSettings,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF3CA474),
                   foregroundColor: Colors.white,
@@ -395,11 +444,7 @@ class _SettingsPageState extends State<SettingsPage> {
               color: Color(0xFF181D19),
             ),
           ),
-          const Icon(
-            Icons.chevron_right,
-            color: Color(0xFF6B7280),
-            size: 20,
-          ),
+          const Icon(Icons.chevron_right, color: Color(0xFF6B7280), size: 20),
         ],
       ),
     );

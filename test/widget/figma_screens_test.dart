@@ -30,9 +30,7 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: CustomerDetailsPage()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: CustomerDetailsPage()));
 
     // Title
     expect(find.text('Customer Details'), findsOneWidget);
@@ -66,45 +64,44 @@ void main() {
     expect(find.text('Back'), findsOneWidget);
   });
 
-  testWidgets('OrderDetailsPage renders Edit Purchase Order components correctly', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(440, 1400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
+  testWidgets(
+    'OrderDetailsPage renders Edit Purchase Order components correctly',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(440, 1400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: OrderDetailsPage()),
-    );
+      await tester.pumpWidget(const MaterialApp(home: OrderDetailsPage()));
 
-    // Header
-    expect(find.text('Edit Purchase Order'), findsOneWidget);
-    expect(find.text('PO-2024-8991'), findsOneWidget);
-    expect(find.text('Approved'), findsOneWidget);
-    expect(find.text('Partially Paid'), findsOneWidget);
+      // Header
+      expect(find.text('Edit Purchase Order'), findsOneWidget);
+      expect(find.text('PO-2024-8991'), findsOneWidget);
+      expect(find.text('Approved'), findsOneWidget);
+      expect(find.text('Partially Paid'), findsOneWidget);
 
-    // Line items
-    expect(find.text('Line Items'), findsOneWidget);
-    expect(find.text('Add Item'), findsOneWidget);
-    expect(find.text('Industrial Steel Bearings (Model X)'), findsOneWidget);
-    expect(find.text('BRG-X-109'), findsOneWidget);
-    expect(find.text('Heavy Duty Lubricant 5Gal'), findsOneWidget);
-    expect(find.text('LUB-HD-5G'), findsOneWidget);
+      // Line items
+      expect(find.text('Line Items'), findsOneWidget);
+      expect(find.text('Add Item'), findsOneWidget);
+      expect(find.text('Industrial Steel Bearings (Model X)'), findsOneWidget);
+      expect(find.text('BRG-X-109'), findsOneWidget);
+      expect(find.text('Heavy Duty Lubricant 5Gal'), findsOneWidget);
+      expect(find.text('LUB-HD-5G'), findsOneWidget);
 
-    // Summary
-    expect(find.text('Order Summary'), findsOneWidget);
-    expect(find.text('\$2,186.00'), findsOneWidget);
-    expect(find.text('-\$109.30'), findsOneWidget);
-    expect(find.text('\$2,503.21'), findsOneWidget);
+      // Summary
+      expect(find.text('Order Summary'), findsOneWidget);
+      expect(find.text('\$2,186.00'), findsOneWidget);
+      expect(find.text('-\$109.30'), findsOneWidget);
+      expect(find.text('\$2,503.21'), findsOneWidget);
 
-    // Actions
-    expect(find.text('Cancel'), findsOneWidget);
-    expect(find.text('Save\nDraft'), findsOneWidget);
-    expect(find.text('Save\nChanges'), findsOneWidget);
-  });
+      // Actions
+      expect(find.text('Cancel'), findsOneWidget);
+      expect(find.text('Save\nDraft'), findsOneWidget);
+      expect(find.text('Save\nChanges'), findsOneWidget);
+    },
+  );
 
   testWidgets('InventoryPage renders inventory list and cards correctly', (
     WidgetTester tester,
@@ -116,9 +113,7 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: InventoryPage()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: InventoryPage()));
 
     // Header & Search
     expect(find.text('Inventory'), findsOneWidget);
@@ -153,9 +148,7 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: InvoiceDetailsPage()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: InvoiceDetailsPage()));
 
     // Title
     expect(find.text('Invoice Details'), findsOneWidget);
@@ -205,9 +198,7 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: ProductsPage()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: ProductsPage()));
 
     // Title & Search
     expect(find.text('Products'), findsNWidgets(2));
@@ -250,9 +241,7 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: OrdersPage()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: OrdersPage()));
 
     // Header
     expect(find.text('Sales Orders'), findsOneWidget);
@@ -283,7 +272,59 @@ void main() {
     expect(find.text('Edit'), findsNWidgets(4));
   });
 
-  testWidgets('SalesOrderDetailsPage renders Sales Order Details Figma correctly', (
+  testWidgets(
+    'SalesOrderDetailsPage renders Sales Order Details Figma correctly',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(440, 1400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(const MaterialApp(home: SalesOrderDetailsPage()));
+
+      // Header
+      expect(find.text('Sales Order Details'), findsOneWidget);
+
+      // Card 1
+      expect(find.text('SALES ORDER ID'), findsOneWidget);
+      expect(find.text('#SO-2001'), findsOneWidget);
+      expect(find.text('Pending'), findsOneWidget);
+      expect(find.text('Customer Name'), findsOneWidget);
+      expect(find.text('Acme Construction Co.'), findsOneWidget);
+      expect(find.text('10/30/2023'), findsOneWidget);
+      expect(find.text('11/05/2023'), findsOneWidget);
+      expect(
+        find.text('123 Industrial Way, North Basin, CA 90210'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Customer requested afternoon delivery.'),
+        findsOneWidget,
+      );
+      expect(find.text('\$1,250.00'), findsNWidgets(2));
+
+      // Card 2
+      expect(find.text('Ordered Products'), findsOneWidget);
+      expect(find.text('Heavy Duty Drill'), findsOneWidget);
+      expect(find.text('Qty: 2'), findsOneWidget);
+      expect(find.text('\$500.00'), findsOneWidget);
+      expect(find.text('Steel Fasteners Box'), findsOneWidget);
+      expect(find.text('Qty: 5'), findsOneWidget);
+      expect(find.text('\$250.00'), findsOneWidget);
+      expect(find.text('Total Quantity'), findsOneWidget);
+      expect(find.text('7'), findsOneWidget);
+
+      // Actions
+      expect(find.text('Edit Sales Order'), findsOneWidget);
+      expect(find.text('Delete Sales Order'), findsOneWidget);
+      expect(find.text('Back'), findsOneWidget);
+      expect(find.text('Invoice'), findsOneWidget);
+    },
+  );
+
+  testWidgets('ProductDetailsPage renders product details correctly', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(440, 1400);
@@ -293,129 +334,62 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: SalesOrderDetailsPage()),
-    );
-
-    // Header
-    expect(find.text('Sales Order Details'), findsOneWidget);
-
-    // Card 1
-    expect(find.text('SALES ORDER ID'), findsOneWidget);
-    expect(find.text('#SO-2001'), findsOneWidget);
-    expect(find.text('Pending'), findsOneWidget);
-    expect(find.text('Customer Name'), findsOneWidget);
-    expect(find.text('Acme Construction Co.'), findsOneWidget);
-    expect(find.text('10/30/2023'), findsOneWidget);
-    expect(find.text('11/05/2023'), findsOneWidget);
-    expect(find.text('123 Industrial Way, North Basin, CA 90210'), findsOneWidget);
-    expect(find.text('Customer requested afternoon delivery.'), findsOneWidget);
-    expect(find.text('\$1,250.00'), findsNWidgets(2));
-
-    // Card 2
-    expect(find.text('Ordered Products'), findsOneWidget);
-    expect(find.text('Heavy Duty Drill'), findsOneWidget);
-    expect(find.text('Qty: 2'), findsOneWidget);
-    expect(find.text('\$500.00'), findsOneWidget);
-    expect(find.text('Steel Fasteners Box'), findsOneWidget);
-    expect(find.text('Qty: 5'), findsOneWidget);
-    expect(find.text('\$250.00'), findsOneWidget);
-    expect(find.text('Total Quantity'), findsOneWidget);
-    expect(find.text('7'), findsOneWidget);
-
-    // Actions
-    expect(find.text('Edit Sales Order'), findsOneWidget);
-    expect(find.text('Delete Sales Order'), findsOneWidget);
-    expect(find.text('Back'), findsOneWidget);
-    expect(find.text('Invoice'), findsOneWidget);
-  });
-
-  testWidgets('ProductDetailsPage renders PO-1024 Figma components correctly', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(440, 1400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
-
-    await tester.pumpWidget(
-      const MaterialApp(home: ProductDetailsPage()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: ProductDetailsPage()));
 
     // Title
     expect(find.text('Product Details'), findsOneWidget);
 
-    // Card 1
-    expect(find.text('Purchase Order ID'), findsOneWidget);
-    expect(find.text('#PO-1024'), findsOneWidget);
-    expect(find.text('Completed'), findsOneWidget);
-    expect(find.text('Supplier Name'), findsOneWidget);
+    expect(find.text('Precision Drill Set'), findsOneWidget);
+    expect(find.text('In Stock'), findsOneWidget);
+    expect(find.text('Power Tools'), findsOneWidget);
+    expect(find.text('SKU'), findsOneWidget);
+    expect(find.text('DW-20V-MAX'), findsOneWidget);
+    expect(find.text('Supplier'), findsOneWidget);
     expect(find.text('Global Hardware Solutions'), findsOneWidget);
-    expect(find.text('10/26/2023'), findsOneWidget);
-    expect(find.text('11/05/2023'), findsOneWidget);
-    expect(find.text('\$4,250.00'), findsNWidgets(2));
-    expect(find.text('Priority delivery requested for warehouse restocking.'), findsOneWidget);
-
-    // Card 2
-    expect(find.text('Ordered Products'), findsOneWidget);
-    expect(find.text('Heavy Duty Drill'), findsOneWidget);
-    expect(find.text('Qty: 10 × \$250.00'), findsOneWidget);
-    expect(find.text('\$2,500.00'), findsOneWidget);
-    expect(find.text('Steel Fasteners Box'), findsOneWidget);
-    expect(find.text('Qty: 50 × \$35.00'), findsOneWidget);
-    expect(find.text('\$1,750.00'), findsOneWidget);
-    expect(find.text('Total Quantity'), findsOneWidget);
-    expect(find.text('60'), findsOneWidget);
-
-    // Actions
-    expect(find.text('Edit Purchase Order'), findsOneWidget);
-    expect(find.text('Delete Purchase Order'), findsOneWidget);
-    expect(find.text('Back'), findsOneWidget);
+    expect(find.text('Edit Product'), findsOneWidget);
+    expect(find.text('Delete Product'), findsOneWidget);
   });
 
-  testWidgets('PurchaseOrdersPage renders Purchase Orders Figma components correctly', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(440, 1400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
+  testWidgets(
+    'PurchaseOrdersPage renders Purchase Orders Figma components correctly',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(440, 1400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: PurchaseOrdersPage()),
-    );
+      await tester.pumpWidget(const MaterialApp(home: PurchaseOrdersPage()));
 
-    // Header & Filter
-    expect(find.text('Purchase Orders'), findsOneWidget);
-    expect(find.text('Search Purchase Order'), findsOneWidget);
-    expect(find.text('Filter'), findsOneWidget);
+      // Header & Filter
+      expect(find.text('Purchase Orders'), findsOneWidget);
+      expect(find.text('Search Purchase Order'), findsOneWidget);
+      expect(find.text('Filter'), findsOneWidget);
 
-    // Cards
-    expect(find.text('#PO-1024'), findsOneWidget);
-    expect(find.text('Global Hardware Solutions'), findsOneWidget);
-    expect(find.text('Completed'), findsOneWidget);
-    expect(find.text('\$4,250.00'), findsOneWidget);
+      // Cards
+      expect(find.text('#PO-1024'), findsOneWidget);
+      expect(find.text('Global Hardware Solutions'), findsOneWidget);
+      expect(find.text('Completed'), findsOneWidget);
+      expect(find.text('\$4,250.00'), findsOneWidget);
 
-    expect(find.text('#PO-1025'), findsOneWidget);
-    expect(find.text('Titan Tooling Corp'), findsOneWidget);
-    expect(find.text('\$1,890.25'), findsOneWidget);
+      expect(find.text('#PO-1025'), findsOneWidget);
+      expect(find.text('Titan Tooling Corp'), findsOneWidget);
+      expect(find.text('\$1,890.25'), findsOneWidget);
 
-    expect(find.text('#PO-1026'), findsOneWidget);
-    expect(find.text('Steel & Alloy Imports'), findsOneWidget);
-    expect(find.text('Approved'), findsOneWidget);
-    expect(find.text('\$12,400.00'), findsOneWidget);
+      expect(find.text('#PO-1026'), findsOneWidget);
+      expect(find.text('Steel & Alloy Imports'), findsOneWidget);
+      expect(find.text('Approved'), findsOneWidget);
+      expect(find.text('\$12,400.00'), findsOneWidget);
 
-    expect(find.text('#PO-1027'), findsOneWidget);
-    expect(find.text('Midwest Fasteners'), findsOneWidget);
-    expect(find.text('\$645.50'), findsOneWidget);
+      expect(find.text('#PO-1027'), findsOneWidget);
+      expect(find.text('Midwest Fasteners'), findsOneWidget);
+      expect(find.text('\$645.50'), findsOneWidget);
 
-    expect(find.text('View'), findsNWidgets(4));
-    expect(find.text('Edit'), findsNWidgets(4));
-  });
+      expect(find.text('View'), findsNWidgets(4));
+      expect(find.text('Edit'), findsNWidgets(4));
+    },
+  );
 
   testWidgets('ReportsPage renders 7 report cards correctly', (
     WidgetTester tester,
@@ -427,9 +401,7 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: ReportsPage()),
-    );
+    await tester.pumpWidget(const MaterialApp(home: ReportsPage()));
 
     // Header & Search
     expect(find.text('Reports'), findsNWidgets(2));
@@ -446,82 +418,80 @@ void main() {
     expect(find.text('View Report'), findsNWidgets(7));
   });
 
-  testWidgets('ProfilePage renders user profile and security fields correctly', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(440, 1400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
+  testWidgets(
+    'ProfilePage renders user profile and security fields correctly',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(440, 1400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: ProfilePage()),
-    );
+      await tester.pumpWidget(const MaterialApp(home: ProfilePage()));
 
-    // Header & Info
-    expect(find.text('My Profile'), findsOneWidget);
-    expect(find.text('Rajvi Lunagariya'), findsOneWidget);
-    expect(find.text('Procurement Lead'), findsOneWidget);
+      // Header & Info
+      expect(find.text('My Profile'), findsOneWidget);
+      expect(find.text('Rajvi Lunagariya'), findsOneWidget);
+      expect(find.text('Procurement Lead'), findsOneWidget);
 
-    // Form labels
-    expect(find.text('Full Name'), findsOneWidget);
-    expect(find.text('Email Address'), findsOneWidget);
-    expect(find.text('Phone Number'), findsOneWidget);
-    expect(find.text('Company Name'), findsOneWidget);
+      // Form labels
+      expect(find.text('Full Name'), findsOneWidget);
+      expect(find.text('Email Address'), findsOneWidget);
+      expect(find.text('Phone Number'), findsOneWidget);
+      expect(find.text('Company Name'), findsOneWidget);
 
-    // Security
-    expect(find.text('Security'), findsOneWidget);
-    expect(find.text('Current Password'), findsOneWidget);
-    expect(find.text('New Password'), findsOneWidget);
-    expect(find.text('Confirm New Password'), findsOneWidget);
+      // Security
+      expect(find.text('Security'), findsOneWidget);
+      expect(find.text('Current Password'), findsOneWidget);
+      expect(find.text('New Password'), findsOneWidget);
+      expect(find.text('Confirm New Password'), findsOneWidget);
 
-    // Actions
-    expect(find.text('Save Changes'), findsOneWidget);
-    expect(find.text('Change Password'), findsOneWidget);
-    expect(find.text('Logout'), findsOneWidget);
-  });
+      // Actions
+      expect(find.text('Save Changes'), findsOneWidget);
+      expect(find.text('Change Password'), findsOneWidget);
+      expect(find.text('Logout'), findsOneWidget);
+    },
+  );
 
-  testWidgets('SettingsPage renders General, Notifications, Application, and Account sections', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(440, 1400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
+  testWidgets(
+    'SettingsPage renders General, Notifications, Application, and Account sections',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(440, 1400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
 
-    await tester.pumpWidget(
-      const MaterialApp(home: SettingsPage()),
-    );
+      await tester.pumpWidget(const MaterialApp(home: SettingsPage()));
 
-    // Title
-    expect(find.text('Settings'), findsOneWidget);
+      // Title
+      expect(find.text('Settings'), findsOneWidget);
 
-    // Sections
-    expect(find.text('General'), findsOneWidget);
-    expect(find.text('Language'), findsOneWidget);
-    expect(find.text('English (US)'), findsOneWidget);
-    expect(find.text('Default Currency'), findsOneWidget);
-    expect(find.text('Doller'), findsOneWidget);
+      // Sections
+      expect(find.text('General'), findsOneWidget);
+      expect(find.text('Language'), findsOneWidget);
+      expect(find.text('English (US)'), findsOneWidget);
+      expect(find.text('Default Currency'), findsOneWidget);
+      expect(find.text('USD'), findsOneWidget);
 
-    expect(find.text('Notifications'), findsOneWidget);
-    expect(find.text('Order Notifications'), findsOneWidget);
-    expect(find.text('Delivery Notifications'), findsOneWidget);
-    expect(find.text('Inventory Alerts'), findsOneWidget);
+      expect(find.text('Notifications'), findsOneWidget);
+      expect(find.text('Order Notifications'), findsOneWidget);
+      expect(find.text('Delivery Notifications'), findsOneWidget);
+      expect(find.text('Inventory Alerts'), findsOneWidget);
 
-    expect(find.text('Application'), findsOneWidget);
-    expect(find.text('App Version'), findsOneWidget);
-    expect(find.text('v2.4.0'), findsOneWidget);
-    expect(find.text('Privacy Policy'), findsOneWidget);
-    expect(find.text('Terms & Conditions'), findsOneWidget);
+      expect(find.text('Application'), findsOneWidget);
+      expect(find.text('App Version'), findsOneWidget);
+      expect(find.text('1.0.0'), findsOneWidget);
+      expect(find.text('Privacy Policy'), findsOneWidget);
+      expect(find.text('Terms & Conditions'), findsOneWidget);
 
-    expect(find.text('Account'), findsOneWidget);
-    expect(find.text('Logout'), findsOneWidget);
-    expect(find.text('Save Settings'), findsOneWidget);
-  });
+      expect(find.text('Account'), findsOneWidget);
+      expect(find.text('Logout'), findsOneWidget);
+      expect(find.text('Save Settings'), findsOneWidget);
+    },
+  );
 
   testWidgets('UsersPage renders Figma design components correctly', (
     WidgetTester tester,
@@ -615,38 +585,39 @@ void main() {
     expect(find.text('PO-8821'), findsOneWidget);
   });
 
-  testWidgets('RolesPermissionsPage renders Figma design components correctly', (
-    WidgetTester tester,
-  ) async {
-    tester.view.physicalSize = const Size(440, 1400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
+  testWidgets(
+    'RolesPermissionsPage renders Figma design components correctly',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(440, 1400);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
 
-    await tester.pumpWidget(const MaterialApp(home: RolesPermissionsPage()));
+      await tester.pumpWidget(const MaterialApp(home: RolesPermissionsPage()));
 
-    expect(find.text('Roles & Permissions'), findsOneWidget);
-    expect(find.text('Select Role'), findsOneWidget);
-    expect(find.text('Admin'), findsOneWidget);
+      expect(find.text('Roles & Permissions'), findsOneWidget);
+      expect(find.text('Select Role'), findsOneWidget);
+      expect(find.text('Admin'), findsOneWidget);
 
-    expect(find.text('Permissions'), findsOneWidget);
-    expect(find.text('Manage Products'), findsOneWidget);
-    expect(find.text('Manage Inventory'), findsOneWidget);
-    expect(find.text('Manage Suppliers'), findsOneWidget);
-    expect(find.text('Manage Customers'), findsOneWidget);
-    expect(find.text('Manage Purchase Orders'), findsOneWidget);
-    expect(find.text('Manage Sales Orders'), findsOneWidget);
-    expect(find.text('Manage Invoices'), findsOneWidget);
-    expect(find.text('Manage Deliveries'), findsOneWidget);
-    expect(find.text('View Reports'), findsOneWidget);
-    expect(find.text('Manage Users'), findsOneWidget);
-    expect(find.text('Manage Settings'), findsOneWidget);
+      expect(find.text('Permissions'), findsOneWidget);
+      expect(find.text('Manage Products'), findsOneWidget);
+      expect(find.text('Manage Inventory'), findsOneWidget);
+      expect(find.text('Manage Suppliers'), findsOneWidget);
+      expect(find.text('Manage Customers'), findsOneWidget);
+      expect(find.text('Manage Purchase Orders'), findsOneWidget);
+      expect(find.text('Manage Sales Orders'), findsOneWidget);
+      expect(find.text('Manage Invoices'), findsOneWidget);
+      expect(find.text('Manage Deliveries'), findsOneWidget);
+      expect(find.text('View Reports'), findsOneWidget);
+      expect(find.text('Manage Users'), findsOneWidget);
+      expect(find.text('Manage Settings'), findsOneWidget);
 
-    expect(find.text('Save Permissions'), findsOneWidget);
-    expect(find.text('Cancel'), findsOneWidget);
-  });
+      expect(find.text('Save Permissions'), findsOneWidget);
+      expect(find.text('Cancel'), findsOneWidget);
+    },
+  );
 
   testWidgets('CustomersPage renders Figma design components correctly', (
     WidgetTester tester,
@@ -703,4 +674,3 @@ void main() {
     expect(find.text('Download'), findsNWidgets(4));
   });
 }
-

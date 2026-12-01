@@ -19,43 +19,47 @@ class _ReportsPageState extends State<ReportsPage> {
       'title': 'Sales Report',
       'description': 'Daily and monthly sales performance.',
       'icon': Icons.trending_up_rounded,
-      'route': RouteNames.orders,
+      'route': RouteNames.reportDetails,
+      'argument': 'sales',
     },
     {
       'title': 'Purchase Report',
       'description': 'Tracking procurement and supplier orders.',
       'icon': Icons.shopping_bag_outlined,
-      'route': RouteNames.purchaseOrders,
+      'route': RouteNames.reportDetails,
+      'argument': 'purchase',
     },
     {
       'title': 'Inventory Report',
       'description': 'Current stock levels and movements.',
       'icon': Icons.inventory_2_outlined,
-      'route': RouteNames.inventory,
+      'route': RouteNames.reportDetails,
+      'argument': 'inventory',
     },
     {
       'title': 'Supplier Report',
       'description': 'Supplier performance and contact list.',
       'icon': Icons.business_outlined,
-      'route': RouteNames.addSupplier,
+      'route': RouteNames.suppliers,
     },
     {
       'title': 'Customer Report',
       'description': 'Customer purchase history and details.',
       'icon': Icons.group_outlined,
-      'route': RouteNames.customerDetails,
+      'route': RouteNames.customers,
     },
     {
       'title': 'Delivery Report',
       'description': 'Logistics and shipment status overview.',
       'icon': Icons.local_shipping_outlined,
-      'route': RouteNames.orders,
+      'route': RouteNames.reportDetails,
+      'argument': 'delivery',
     },
     {
       'title': 'Invoice Report',
       'description': 'Financial breakdown and payment status.',
       'icon': Icons.receipt_long_outlined,
-      'route': RouteNames.invoiceDetails,
+      'route': RouteNames.invoices,
     },
   ];
 
@@ -84,6 +88,16 @@ class _ReportsPageState extends State<ReportsPage> {
         Navigator.pushReplacementNamed(context, RouteNames.profile);
         break;
     }
+  }
+
+  List<Map<String, dynamic>> get _filteredReports {
+    final query = _searchController.text.toLowerCase().trim();
+    if (query.isEmpty) return _reports;
+    return _reports.where((report) {
+      final title = (report['title'] as String).toLowerCase();
+      final description = (report['description'] as String).toLowerCase();
+      return title.contains(query) || description.contains(query);
+    }).toList();
   }
 
   @override
@@ -132,10 +146,12 @@ class _ReportsPageState extends State<ReportsPage> {
             const SizedBox(height: 16),
 
             // Report Cards
-            ..._reports.map((report) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _buildReportCard(report),
-                )),
+            ..._filteredReports.map(
+              (report) => Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _buildReportCard(report),
+              ),
+            ),
           ],
         ),
       ),
@@ -147,13 +163,11 @@ class _ReportsPageState extends State<ReportsPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: const Color(0x99BDCABF),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0x99BDCABF), width: 1.0),
       ),
       child: TextField(
         controller: _searchController,
+        onChanged: (_) => setState(() {}),
         style: const TextStyle(
           fontFamily: AppTypography.primaryFont,
           fontSize: 14,
@@ -185,10 +199,7 @@ class _ReportsPageState extends State<ReportsPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0x80BDCABF),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0x80BDCABF), width: 1.0),
       ),
       child: Column(
         children: [
@@ -249,7 +260,11 @@ class _ReportsPageState extends State<ReportsPage> {
               onTap: () {
                 final route = report['route'] as String?;
                 if (route != null) {
-                  Navigator.pushNamed(context, route);
+                  Navigator.pushNamed(
+                    context,
+                    route,
+                    arguments: report['argument'],
+                  );
                 }
               },
               child: const Padding(

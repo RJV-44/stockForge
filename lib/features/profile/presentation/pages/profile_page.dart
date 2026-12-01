@@ -3,6 +3,7 @@ import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/asset_constants.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -14,18 +15,23 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   int _currentIndex = 4;
 
-  final TextEditingController _nameController =
-      TextEditingController(text: 'Hardware Admin');
-  final TextEditingController _emailController =
-      TextEditingController(text: 'admin@hardwaresupply.com');
-  final TextEditingController _phoneController =
-      TextEditingController(text: '+91 0000000000');
-  final TextEditingController _companyController =
-      TextEditingController(text: 'HardwareFlow Enterprise');
+  final TextEditingController _nameController = TextEditingController(
+    text: 'Hardware Admin',
+  );
+  final TextEditingController _emailController = TextEditingController(
+    text: 'admin@hardwaresupply.com',
+  );
+  final TextEditingController _phoneController = TextEditingController(
+    text: '+91 0000000000',
+  );
+  final TextEditingController _companyController = TextEditingController(
+    text: 'HardwareFlow Enterprise',
+  );
   final TextEditingController _currentPasswordController =
       TextEditingController(text: 'password1234');
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   @override
   void dispose() {
@@ -114,7 +120,9 @@ class _ProfilePageState extends State<ProfilePage> {
                   CircleAvatar(
                     radius: 36,
                     backgroundColor: const Color(0xFFE2E8F0),
-                    backgroundImage: const AssetImage(AssetConstants.userAvatar),
+                    backgroundImage: const AssetImage(
+                      AssetConstants.userAvatar,
+                    ),
                     child: ClipOval(
                       child: Image.asset(
                         AssetConstants.userAvatar,
@@ -122,7 +130,11 @@ class _ProfilePageState extends State<ProfilePage> {
                         height: 72,
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) =>
-                            const Icon(Icons.person, size: 36, color: Color(0xFF475569)),
+                            const Icon(
+                              Icons.person,
+                              size: 36,
+                              color: Color(0xFF475569),
+                            ),
                       ),
                     ),
                   ),
@@ -152,25 +164,13 @@ class _ProfilePageState extends State<ProfilePage> {
             const SizedBox(height: 16),
 
             // Form Fields
-            _buildField(
-              label: 'Full Name',
-              controller: _nameController,
-            ),
+            _buildField(label: 'Full Name', controller: _nameController),
             const SizedBox(height: 12),
-            _buildField(
-              label: 'Email Address',
-              controller: _emailController,
-            ),
+            _buildField(label: 'Email Address', controller: _emailController),
             const SizedBox(height: 12),
-            _buildField(
-              label: 'Phone Number',
-              controller: _phoneController,
-            ),
+            _buildField(label: 'Phone Number', controller: _phoneController),
             const SizedBox(height: 12),
-            _buildField(
-              label: 'Company Name',
-              controller: _companyController,
-            ),
+            _buildField(label: 'Company Name', controller: _companyController),
             const SizedBox(height: 16),
 
             // Security Card
@@ -289,10 +289,17 @@ class _ProfilePageState extends State<ProfilePage> {
               width: double.infinity,
               height: 48,
               child: OutlinedButton.icon(
-                onPressed: () => Navigator.pushReplacementNamed(
-                  context,
-                  RouteNames.login,
-                ),
+                onPressed: () async {
+                  final navigator = Navigator.of(context);
+                  try {
+                    await FirebaseAuth.instance.signOut();
+                  } catch (_) {}
+                  if (!mounted) return;
+                  navigator.pushNamedAndRemoveUntil(
+                    RouteNames.login,
+                    (route) => false,
+                  );
+                },
                 icon: const Icon(Icons.logout_rounded, size: 18),
                 label: const Text(
                   'Logout',
@@ -358,8 +365,10 @@ class _ProfilePageState extends State<ProfilePage> {
                 fontSize: 14,
               ),
               border: InputBorder.none,
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 12,
+              ),
             ),
           ),
         ),

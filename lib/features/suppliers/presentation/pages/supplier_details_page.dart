@@ -61,7 +61,21 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
           IconButton(
             icon: const Icon(Icons.edit_outlined, color: Color(0xFF374151)),
             onPressed: () {
-              Navigator.pushNamed(context, RouteNames.addSupplier);
+              Navigator.pushNamed(
+                context,
+                RouteNames.editSupplier,
+                arguments: const <String, dynamic>{
+                  'name': 'Global Hardware Supplies',
+                  'contactPerson': 'John Doe',
+                  'phone': '+1 (555) 012-3456',
+                  'email': 'contact@globalhw.com',
+                  'gstNumber': '29AAAAA0000A1Z5',
+                  'address': '123 Industrial Way',
+                  'city': 'Chicago',
+                  'state': 'Illinois',
+                  'pincode': '60601',
+                },
+              );
             },
           ),
           IconButton(
@@ -85,10 +99,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,10 +183,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -240,10 +248,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -383,10 +388,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -494,11 +496,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
             color: const Color(0xFFE8F5E9),
             borderRadius: BorderRadius.circular(17),
           ),
-          child: Icon(
-            icon,
-            size: 18,
-            color: const Color(0xFF006C44),
-          ),
+          child: Icon(icon, size: 18, color: const Color(0xFF006C44)),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -542,10 +540,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -582,10 +577,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -620,9 +612,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
                     ),
                   ),
                 ),
-                Container(
-                  color: Colors.black.withValues(alpha: 0.15),
-                ),
+                Container(color: Colors.black.withValues(alpha: 0.15)),
               ],
             ),
           ),
@@ -701,10 +691,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -733,10 +720,7 @@ class _SupplierDetailsPageState extends State<SupplierDetailsPage> {
             ],
           ),
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 4,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: statusBg,
               borderRadius: BorderRadius.circular(12),

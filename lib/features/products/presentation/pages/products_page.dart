@@ -125,9 +125,7 @@ class _ProductsPageState extends State<ProductsPage> {
         backgroundColor: const Color(0xFF3CA474),
         foregroundColor: Colors.white,
         elevation: 3,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         onPressed: () => Navigator.pushNamed(context, RouteNames.addProduct),
         child: const Icon(Icons.add, size: 28),
       ),
@@ -144,10 +142,12 @@ class _ProductsPageState extends State<ProductsPage> {
             const SizedBox(height: 16),
 
             // Products List
-            ..._products.map((product) => Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: _buildProductCard(product),
-                )),
+            ..._products.map(
+              (product) => Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: _buildProductCard(product),
+              ),
+            ),
           ],
         ),
       ),
@@ -159,10 +159,7 @@ class _ProductsPageState extends State<ProductsPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: const Color(0x99BDCABF),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0x99BDCABF), width: 1.0),
       ),
       child: TextField(
         controller: _searchController,
@@ -200,19 +197,12 @@ class _ProductsPageState extends State<ProductsPage> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: const Color(0xCCBDCABF),
-            width: 1.0,
-          ),
+          border: Border.all(color: const Color(0xCCBDCABF), width: 1.0),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: const [
-            Icon(
-              Icons.filter_list_rounded,
-              color: Color(0xFF006C44),
-              size: 20,
-            ),
+            Icon(Icons.filter_list_rounded, color: Color(0xFF006C44), size: 20),
             SizedBox(width: 8),
             Text(
               'Filter',
@@ -235,10 +225,7 @@ class _ProductsPageState extends State<ProductsPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0x80BDCABF),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0x80BDCABF), width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -260,7 +247,10 @@ class _ProductsPageState extends State<ProductsPage> {
               ),
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: product['statusBg'] as Color,
                   borderRadius: BorderRadius.circular(12),
@@ -362,6 +352,7 @@ class _ProductsPageState extends State<ProductsPage> {
                     onPressed: () => Navigator.pushNamed(
                       context,
                       RouteNames.productDetails,
+                      arguments: product,
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFD6E8FE),
@@ -387,10 +378,8 @@ class _ProductsPageState extends State<ProductsPage> {
                 child: SizedBox(
                   height: 44,
                   child: OutlinedButton(
-                    onPressed: () => Navigator.pushNamed(
-                      context,
-                      RouteNames.editProduct,
-                    ),
+                    onPressed: () =>
+                        Navigator.pushNamed(context, RouteNames.editProduct),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: const Color(0xFF374151),
                       side: const BorderSide(

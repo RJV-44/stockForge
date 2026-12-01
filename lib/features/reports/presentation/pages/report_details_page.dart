@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/widgets/app_card.dart';
 import '../widgets/report_table.dart';
+import '../../../../core/services/export_service.dart';
 
 class ReportDetailsPage extends StatelessWidget {
   const ReportDetailsPage({super.key});
@@ -15,7 +16,18 @@ class ReportDetailsPage extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.download_rounded),
             tooltip: 'Export CSV',
-            onPressed: () {},
+            onPressed: () async {
+              await ExportService().exportCsv(
+                fileName: 'stockforge_report.csv',
+                rows: const [
+                  ['Category', 'Revenue', 'Orders'],
+                  ['Power Tools', '\$12,840.00', '18'],
+                  ['Fasteners', '\$8,920.00', '24'],
+                  ['Storage', '\$6,740.00', '11'],
+                  ['Electrical', '\$14,350.00', '21'],
+                ],
+              );
+            },
           ),
         ],
       ),

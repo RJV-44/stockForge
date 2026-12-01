@@ -129,11 +129,7 @@ class _CustomersPageState extends State<CustomersPage> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),
-            child: const Icon(
-              Icons.add,
-              color: Colors.white,
-              size: 26,
-            ),
+            child: const Icon(Icons.add, color: Colors.white, size: 26),
           ),
         ),
       ),
@@ -224,10 +220,7 @@ class _CustomersPageState extends State<CustomersPage> {
       decoration: BoxDecoration(
         color: const Color(0xFFF3F7F4),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,11 +301,7 @@ class _CustomersPageState extends State<CustomersPage> {
           const SizedBox(height: 14),
 
           // Divider
-          const Divider(
-            color: Color(0xFFE5E7EB),
-            height: 1,
-            thickness: 1,
-          ),
+          const Divider(color: Color(0xFFE5E7EB), height: 1, thickness: 1),
           const SizedBox(height: 14),
 
           // Action Buttons: View & Edit
@@ -323,10 +312,7 @@ class _CustomersPageState extends State<CustomersPage> {
                   height: 44,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pushNamed(
-                        context,
-                        RouteNames.customerDetails,
-                      );
+                      Navigator.pushNamed(context, RouteNames.customerDetails);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF3CA474),

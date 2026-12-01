@@ -47,12 +47,16 @@ class AppRouter {
       case RouteNames.forgotPassword:
         return MaterialPageRoute(builder: (_) => const ForgotPasswordPage());
       case RouteNames.otpVerification:
-        final email = (settings.arguments is String) ? settings.arguments as String : '';
+        final email = (settings.arguments is String)
+            ? settings.arguments as String
+            : '';
         return MaterialPageRoute(
           builder: (_) => OtpVerificationPage(email: email),
         );
       case RouteNames.resetPassword:
-        final email = (settings.arguments is String) ? settings.arguments as String : null;
+        final email = (settings.arguments is String)
+            ? settings.arguments as String
+            : null;
         return MaterialPageRoute(
           builder: (_) => ResetPasswordPage(email: email),
         );
@@ -65,7 +69,10 @@ class AppRouter {
       case RouteNames.editProduct:
         return MaterialPageRoute(builder: (_) => const EditProductPage());
       case RouteNames.productDetails:
-        return MaterialPageRoute(builder: (_) => const ProductDetailsPage());
+        final product = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => ProductDetailsPage(product: product),
+        );
       case RouteNames.addCustomer:
         return MaterialPageRoute(builder: (_) => const AddCustomerPage());
       case RouteNames.editCustomer:
@@ -77,6 +84,11 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const CustomerDetailsPage());
       case RouteNames.addSupplier:
         return MaterialPageRoute(builder: (_) => const AddSupplierPage());
+      case RouteNames.editSupplier:
+        final supplier = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => AddSupplierPage(supplier: supplier),
+        );
       case RouteNames.inventory:
         return MaterialPageRoute(builder: (_) => const InventoryPage());
       case RouteNames.stockDetails:

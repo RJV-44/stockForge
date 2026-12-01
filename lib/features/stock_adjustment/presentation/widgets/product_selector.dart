@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/widgets/app_dropdown.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/services/firestore_service.dart';
 
 class ProductSelector extends StatelessWidget {
   final String? selectedProduct;
@@ -9,25 +11,26 @@ class ProductSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppDropdown<String>(
-      label: 'Select Product *',
-      hint: 'Choose hardware product',
-      value: selectedProduct,
-      items: const [
-        DropdownMenuItem(
-          value: 'DW-20V',
-          child: Text('DeWalt Cordless Drill 20V'),
-        ),
-        DropdownMenuItem(
-          value: 'ST-HM',
-          child: Text('Stanley Claw Hammer 16oz'),
-        ),
-        DropdownMenuItem(
-          value: 'BS-GLM',
-          child: Text('Bosch Laser Measure 65ft'),
-        ),
-      ],
-      onChanged: onChanged,
+    return StreamBuilder<List<Map<String, dynamic>>>(
+      stream: context.read<FirestoreService>().watch('products'),
+      builder: (context, snapshot) {
+        final products = snapshot.data ?? const [];
+        final items = products
+            .map(
+              (product) => DropdownMenuItem<String>(
+                value: product['id'] as String?,
+                child: Text(product['name'] as String? ?? 'Product'),
+              ),
+            )
+            .toList();
+        return AppDropdown<String>(
+          label: 'Select Product *',
+          hint: 'Choose hardware product',
+          value: selectedProduct,
+          items: items,
+          onChanged: onChanged,
+        );
+      },
     );
   }
 }

@@ -4,6 +4,8 @@ import '../../../../shared/widgets/app_bottom_navigation.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../core/utils/helpers.dart';
 import '../../../../core/utils/validators.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/services/firestore_service.dart';
 
 class AddCustomerPage extends StatefulWidget {
   const AddCustomerPage({super.key});
@@ -70,10 +72,31 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
     }
   }
 
-  void _handleSave() {
+  Future<void> _handleSave() async {
     if (_formKey.currentState?.validate() ?? false) {
-      Helpers.showSnackBar(context, 'Customer saved successfully');
-      Navigator.pop(context);
+      try {
+        await context.read<FirestoreService>().create('customers', {
+          'name': _nameController.text.trim(),
+          'nameLower': _nameController.text.trim().toLowerCase(),
+          'phone': _phoneController.text.trim(),
+          'email': _emailController.text.trim(),
+          'gstNumber': _gstController.text.trim(),
+          'address': _addressController.text.trim(),
+          'city': _cityController.text.trim(),
+          'state': _selectedState,
+          'pincode': _pincodeController.text.trim(),
+        });
+        if (!mounted) return;
+        Helpers.showSnackBar(context, 'Customer saved successfully');
+        Navigator.pop(context);
+      } catch (error) {
+        if (!mounted) return;
+        Helpers.showSnackBar(
+          context,
+          'Unable to save customer: $error',
+          isError: true,
+        );
+      }
     }
   }
 
@@ -155,7 +178,8 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
                           value: _selectedState,
                           items: _states,
                           onChanged: (v) => setState(() => _selectedState = v),
-                          validator: (v) => v == null ? 'Please select a state' : null,
+                          validator: (v) =>
+                              v == null ? 'Please select a state' : null,
                         ),
                       ],
                     ),
@@ -194,10 +218,7 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
                   ),
                   child: const Text(
                     'Save Customer',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -210,17 +231,17 @@ class _AddCustomerPageState extends State<AddCustomerPage> {
                   onPressed: () => Navigator.pop(context),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF3E4942),
-                    side: const BorderSide(color: Color(0xFFBDCABF), width: 1.2),
+                    side: const BorderSide(
+                      color: Color(0xFFBDCABF),
+                      width: 1.2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   child: const Text(
                     'Cancel',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),

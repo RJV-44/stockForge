@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware_management_system/features/auth/presentation/pages/otp_verification_page.dart';
 
 void main() {
-  testWidgets('OtpVerificationPage renders UI elements properly', (WidgetTester tester) async {
+  testWidgets('OtpVerificationPage renders UI elements properly', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        home: OtpVerificationPage(email: 'user@example.com'),
-      ),
+      const MaterialApp(home: OtpVerificationPage(email: 'user@example.com')),
     );
 
     // Check title and texts

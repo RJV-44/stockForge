@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/services/firestore_service.dart';
 
 class RolesPermissionsPage extends StatefulWidget {
   const RolesPermissionsPage({super.key});
@@ -139,10 +141,7 @@ class _RolesPermissionsPageState extends State<RolesPermissionsPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
               ),
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<String>(
@@ -177,10 +176,7 @@ class _RolesPermissionsPageState extends State<RolesPermissionsPage> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: const Color(0xFFE5E7EB),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
               ),
               clipBehavior: Clip.antiAlias,
               child: Column(
@@ -289,13 +285,45 @@ class _RolesPermissionsPageState extends State<RolesPermissionsPage> {
               width: double.infinity,
               height: 50,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Permissions saved successfully!'),
-                      duration: Duration(seconds: 2),
-                    ),
-                  );
+                onPressed: () async {
+                  final permissions = <String, bool>{};
+                  const keys = [
+                    'manageProducts',
+                    'manageInventory',
+                    'manageSuppliers',
+                    'manageCustomers',
+                    'managePurchaseOrders',
+                    'manageSalesOrders',
+                    'manageInvoices',
+                    'manageDeliveries',
+                    'viewReports',
+                    'manageUsers',
+                    'manageSettings',
+                  ];
+                  for (var i = 0; i < _permissions.length; i++) {
+                    permissions[keys[i]] = _permissions[i]['enabled'] as bool;
+                  }
+                  try {
+                    await context.read<FirestoreService>().update(
+                      'roles',
+                      _selectedRole.toLowerCase(),
+                      {'name': _selectedRole, 'permissions': permissions},
+                    );
+                    if (!mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Permissions saved successfully!'),
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  } catch (error) {
+                    if (!mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Unable to save permissions: $error'),
+                      ),
+                    );
+                  }
                 },
                 icon: const Icon(
                   Icons.save_outlined,
@@ -331,10 +359,7 @@ class _RolesPermissionsPageState extends State<RolesPermissionsPage> {
                 onPressed: () => Navigator.maybePop(context),
                 style: OutlinedButton.styleFrom(
                   backgroundColor: Colors.transparent,
-                  side: const BorderSide(
-                    color: Color(0xFFD1D5DB),
-                    width: 1.0,
-                  ),
+                  side: const BorderSide(color: Color(0xFFD1D5DB), width: 1.0),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

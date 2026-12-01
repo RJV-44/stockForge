@@ -8,8 +8,7 @@ class AssetConstants {
   static const String onboarding1 = 'assets/images/onboarding/onboarding1.png';
   static const String placeholder =
       'assets/images/placeholders/placeholder.png';
-  static const String userAvatar =
-      'assets/images/placeholders/user_avatar.png';
+  static const String userAvatar = 'assets/images/placeholders/user_avatar.png';
 
   // Fonts
   static const String interRegular = 'assets/fonts/Inter-Regular.ttf';

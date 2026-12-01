@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function currentUserDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveUser() {
+      return isSignedIn() && currentUserDoc().isActive == true;
+    }
+
+    function hasRole(allowedRoles) {
+      return isActiveUser() && currentUserDoc().role in allowedRoles;
+    }
+
+    // Users & Roles
+    match /users/{userId} {
+      allow read: if isActiveUser();
+      allow update: if isActiveUser() && (request.auth.uid == userId || hasRole(['Admin']));
+      allow create, delete: if hasRole(['Admin']);
+    }
+
+    match /roles/{roleId} {
+      allow read: if isActiveUser();
+      allow write: if hasRole(['Admin']);
+    }
+
+    match /app_settings/{userId} {
+      allow read, write: if isActiveUser() && request.auth.uid == userId;
+    }
+
+    // Core Business Collections
+    match /products/{docId} {
+      allow read: if isActiveUser();
+      allow write: if hasRole(['Admin', 'Manager', 'Staff']);
+    }
+
+    match /customers/{docId} {
+      allow read: if isActiveUser();
+      allow write: if hasRole(['Admin', 'Manager', 'Staff']);
+    }
+
+    match /suppliers/{docId} {
+      allow read: if isActiveUser();
+      allow write: if hasRole(['Admin', 'Manager']);
+    }
+
+    match /warehouses/{docId} {
+      allow read: if isActiveUser();
+      allow write: if hasRole(['Admin', 'Manager']);
+    }
+
+    match /inventory/{docId} {
+      allow read: if isActiveUser();
+      allow write: if hasRole(['Admin', 'Manager', 'Staff']);
+    }
+
+    match /stock_adjustments/{docId} {
+      allow read: if isActiveUser();
+      allow create: if hasRole(['Admin', 'Manager', 'Staff']);
+      allow update, delete: if false; // Immutable audit log
+    }
+
+    match /sales_orders/{docId} {
+      allow read: if isActiveUser();
+      allow create, update: if hasRole(['Admin', 'Manager', 'Staff']);
+      allow delete: if hasRole(['Admin', 'Manager']);
+    }
+
+    match /purchase_orders/{docId} {
+      allow read: if isActiveUser();
+      allow create, update: if hasRole(['Admin', 'Manager']);
+      allow delete: if hasRole(['Admin']);
+    }
+
+    match /invoices/{docId} {
+      allow read: if isActiveUser();
+      allow create, update: if hasRole(['Admin', 'Manager']);
+      allow delete: if hasRole(['Admin']);
+    }
+
+    match /notifications/{docId} {
+      allow read, update: if isActiveUser();
+      allow create, delete: if hasRole(['Admin', 'Manager']);
+    }
+
+    match /dashboard_stats/{docId} {
+      allow read: if isActiveUser();
+      allow write: if hasRole(['Admin', 'Manager', 'Staff']);
+    }
+  }
+}

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/asset_constants.dart';
+import '../../../../core/constants/app_constants.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -50,7 +52,16 @@ class _SplashPageState extends State<SplashPage>
     if (_navigated || !mounted) return;
     _navigated = true;
     _timer?.cancel();
-    Navigator.pushReplacementNamed(context, RouteNames.login);
+    var signedIn = false;
+    try {
+      signedIn = FirebaseAuth.instance.currentUser != null;
+    } on FirebaseException {
+      signedIn = false;
+    }
+    Navigator.pushReplacementNamed(
+      context,
+      signedIn ? RouteNames.dashboard : RouteNames.login,
+    );
   }
 
   @override
@@ -178,7 +189,7 @@ class _SplashPageState extends State<SplashPage>
                 const Padding(
                   padding: EdgeInsets.only(bottom: 24.0),
                   child: Text(
-                    'Version 1.0',
+                    'Version ${AppConstants.appVersion}',
                     style: TextStyle(
                       fontFamily: AppTypography.primaryFont,
                       fontSize: 12,
@@ -205,11 +216,7 @@ class _SplashPageState extends State<SplashPage>
         border: Border.all(color: const Color(0xFF3CA273), width: 2),
       ),
       child: const Center(
-        child: Icon(
-          Icons.hub_rounded,
-          color: Color(0xFF3CA273),
-          size: 44,
-        ),
+        child: Icon(Icons.hub_rounded, color: Color(0xFF3CA273), size: 44),
       ),
     );
   }

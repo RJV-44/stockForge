@@ -11,10 +11,7 @@ import '../../../../core/utils/helpers.dart';
 class OtpVerificationPage extends StatefulWidget {
   final String email;
 
-  const OtpVerificationPage({
-    super.key,
-    required this.email,
-  });
+  const OtpVerificationPage({super.key, required this.email});
 
   @override
   State<OtpVerificationPage> createState() => _OtpVerificationPageState();
@@ -24,10 +21,14 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
   static const int _otpLength = 6;
   static const int _resendCooldownSeconds = 60;
 
-  final List<TextEditingController> _controllers =
-      List.generate(_otpLength, (_) => TextEditingController());
-  final List<FocusNode> _focusNodes =
-      List.generate(_otpLength, (_) => FocusNode());
+  final List<TextEditingController> _controllers = List.generate(
+    _otpLength,
+    (_) => TextEditingController(),
+  );
+  final List<FocusNode> _focusNodes = List.generate(
+    _otpLength,
+    (_) => FocusNode(),
+  );
 
   bool _isLoading = false;
   bool _isResending = false;
@@ -77,8 +78,7 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
     super.dispose();
   }
 
-  String get _currentOtp =>
-      _controllers.map((c) => c.text.trim()).join();
+  String get _currentOtp => _controllers.map((c) => c.text.trim()).join();
 
   void _handleOtpChanged(int index, String value) {
     setState(() => _errorMessage = null);
@@ -92,7 +92,9 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
             _controllers[i].text = digits[i];
           }
         }
-        final nextIndex = digits.length < _otpLength ? digits.length : _otpLength - 1;
+        final nextIndex = digits.length < _otpLength
+            ? digits.length
+            : _otpLength - 1;
         _focusNodes[nextIndex].requestFocus();
         if (digits.length >= _otpLength) {
           _handleVerify();
@@ -197,7 +199,10 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
       }
       _focusNodes[0].requestFocus();
       _startResendTimer();
-      Helpers.showSnackBar(context, 'New verification code sent to ${widget.email}');
+      Helpers.showSnackBar(
+        context,
+        'New verification code sent to ${widget.email}',
+      );
     } else {
       Helpers.showSnackBar(context, result.message, isError: true);
     }
@@ -235,7 +240,10 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 28.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24.0,
+              vertical: 28.0,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Column(
@@ -309,7 +317,10 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                       onTap: () => Navigator.maybePop(context),
                       borderRadius: BorderRadius.circular(4),
                       child: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         child: Text(
                           'Change Email Address',
                           style: TextStyle(
@@ -545,7 +556,9 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                                 color: Color(0xFF6B7280),
                               ),
                               children: [
-                                const TextSpan(text: "Didn't receive the code? Resend in "),
+                                const TextSpan(
+                                  text: "Didn't receive the code? Resend in ",
+                                ),
                                 TextSpan(
                                   text: _formatTimer(_secondsRemaining),
                                   style: const TextStyle(
@@ -574,9 +587,10 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                                       height: 14,
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        valueColor: AlwaysStoppedAnimation<Color>(
-                                          Color(0xFF006C44),
-                                        ),
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                              Color(0xFF006C44),
+                                            ),
                                       ),
                                     )
                                   : InkWell(
@@ -590,11 +604,13 @@ class _OtpVerificationPageState extends State<OtpVerificationPage> {
                                         child: Text(
                                           'Resend Code',
                                           style: TextStyle(
-                                            fontFamily: AppTypography.primaryFont,
+                                            fontFamily:
+                                                AppTypography.primaryFont,
                                             fontSize: 13,
                                             fontWeight: FontWeight.w700,
                                             color: Color(0xFF006C44),
-                                            decoration: TextDecoration.underline,
+                                            decoration:
+                                                TextDecoration.underline,
                                           ),
                                         ),
                                       ),

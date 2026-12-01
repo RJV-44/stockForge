@@ -4,6 +4,10 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/asset_constants.dart';
 import '../../../../core/utils/validators.dart';
+import '../../../../core/constants/app_constants.dart';
+import '../../../../core/services/storage_service.dart';
+import '../../data/datasources/auth_remote_datasource.dart';
+import '../../data/repositories/auth_repository_impl.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -21,21 +25,54 @@ class _LoginPageState extends State<LoginPage> {
   bool _obscurePassword = true;
 
   @override
+  void initState() {
+    super.initState();
+    PersistentStorageService().getString('remembered_email').then((email) {
+      if (!mounted || email == null) return;
+      setState(() {
+        _emailController.text = email;
+        _rememberMe = true;
+      });
+    });
+  }
+
+  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     if (_formKey.currentState?.validate() ?? false) {
       setState(() => _isLoading = true);
-      Future.delayed(const Duration(milliseconds: 600), () {
-        if (mounted) {
-          setState(() => _isLoading = false);
-          Navigator.pushReplacementNamed(context, RouteNames.dashboard);
+      try {
+        final repository = AuthRepositoryImpl(
+          remoteDataSource: AuthRemoteDataSourceImpl(),
+          storageService: PersistentStorageService(),
+        );
+        await repository.login(
+          _emailController.text.trim(),
+          _passwordController.text,
+        );
+        if (_rememberMe) {
+          await PersistentStorageService().setString(
+            'remembered_email',
+            _emailController.text.trim(),
+          );
+        } else {
+          await PersistentStorageService().remove('remembered_email');
         }
-      });
+        if (!mounted) return;
+        Navigator.pushReplacementNamed(context, RouteNames.dashboard);
+      } catch (error) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Login failed: ${error.toString()}')),
+        );
+      } finally {
+        if (mounted) setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -46,7 +83,10 @@ class _LoginPageState extends State<LoginPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24.0,
+              vertical: 24.0,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
               child: Form(
@@ -259,7 +299,9 @@ class _LoginPageState extends State<LoginPage> {
                                 child: Checkbox(
                                   value: _rememberMe,
                                   onChanged: (value) {
-                                    setState(() => _rememberMe = value ?? false);
+                                    setState(
+                                      () => _rememberMe = value ?? false,
+                                    );
                                   },
                                   activeColor: AppColors.primary,
                                   materialTapTargetSize:
@@ -379,7 +421,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         SizedBox(height: 16),
                         Text(
-                          'Version 1.0',
+                          'Version ${AppConstants.appVersion}',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: AppTypography.primaryFont,

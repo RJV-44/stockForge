@@ -178,7 +178,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   icon: Icons.shopping_bag_rounded,
                   iconBgColor: const Color(0xFFE0F2FE),
                   iconColor: const Color(0xFF0284C7),
-                  onTap: () => Navigator.pushNamed(context, RouteNames.purchaseOrders),
+                  onTap: () =>
+                      Navigator.pushNamed(context, RouteNames.purchaseOrders),
                 ),
               ),
               const SizedBox(width: 12),
@@ -189,7 +190,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   icon: Icons.group_rounded,
                   iconBgColor: const Color(0xFFE8F5E9),
                   iconColor: const Color(0xFF006C44),
-                  onTap: () => Navigator.pushNamed(context, RouteNames.customers),
+                  onTap: () =>
+                      Navigator.pushNamed(context, RouteNames.customers),
                 ),
               ),
             ],
@@ -207,7 +209,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   icon: Icons.receipt_long_rounded,
                   iconBgColor: const Color(0xFFFEF3C7),
                   iconColor: const Color(0xFFB45309),
-                  onTap: () => Navigator.pushNamed(context, RouteNames.invoices),
+                  onTap: () =>
+                      Navigator.pushNamed(context, RouteNames.invoices),
                 ),
               ),
               const SizedBox(width: 12),
@@ -218,7 +221,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   icon: Icons.business_rounded,
                   iconBgColor: const Color(0xFFF3E8FF),
                   iconColor: const Color(0xFF7E22CE),
-                  onTap: () => Navigator.pushNamed(context, RouteNames.suppliers),
+                  onTap: () =>
+                      Navigator.pushNamed(context, RouteNames.suppliers),
                 ),
               ),
             ],
@@ -519,7 +523,10 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: statusBgColor,
                   borderRadius: BorderRadius.circular(12),
@@ -578,10 +585,7 @@ class _SalesChartPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0;
 
-    canvas.drawRect(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      borderPaint,
-    );
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), borderPaint);
 
     final linePaint = Paint()
       ..color = const Color(0xFFE05353)

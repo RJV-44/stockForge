@@ -30,7 +30,7 @@ void main() {
       find.text('Hardware Supply Business\nManagement System'),
       findsOneWidget,
     );
-    expect(find.text('Version 1.0'), findsOneWidget);
+    expect(find.text('Version 1.0.0'), findsOneWidget);
 
     // Pump timer duration to verify auto navigation
     await tester.pump(const Duration(milliseconds: 3000));

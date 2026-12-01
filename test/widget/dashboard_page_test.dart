@@ -13,11 +13,7 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
 
-    await tester.pumpWidget(
-      const MaterialApp(
-        home: DashboardPage(),
-      ),
-    );
+    await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
 
     // Header greeting
     expect(find.text('Good Morning,'), findsOneWidget);

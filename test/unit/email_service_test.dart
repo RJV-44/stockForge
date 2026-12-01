@@ -20,23 +20,26 @@ void main() {
       expect(result.code!.length, 6);
     });
 
-    test('verifyOtp returns true with correct code and false with wrong code', () async {
-      final sendResult = await emailService.sendOtpEmail(testEmail);
-      final correctCode = sendResult.code!;
+    test(
+      'verifyOtp returns true with correct code and false with wrong code',
+      () async {
+        final sendResult = await emailService.sendOtpEmail(testEmail);
+        final correctCode = sendResult.code!;
 
-      // Wrong code
-      final failResult = emailService.verifyOtp(
-        recipientEmail: testEmail,
-        enteredOtp: '000000',
-      );
-      expect(failResult.success, false);
+        // Wrong code
+        final failResult = emailService.verifyOtp(
+          recipientEmail: testEmail,
+          enteredOtp: '000000',
+        );
+        expect(failResult.success, false);
 
-      // Correct code
-      final successResult = emailService.verifyOtp(
-        recipientEmail: testEmail,
-        enteredOtp: correctCode,
-      );
-      expect(successResult.success, true);
-    });
+        // Correct code
+        final successResult = emailService.verifyOtp(
+          recipientEmail: testEmail,
+          enteredOtp: correctCode,
+        );
+        expect(successResult.success, true);
+      },
+    );
   });
 }

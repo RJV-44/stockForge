@@ -553,26 +553,14 @@ service cloud.firestore {
 
 ## 7. Step-by-Step Setup Checklist in Firebase + Flutter
 
-- [ ] **Create Firebase Project** in [Firebase Console](https://console.firebase.google.com/) and enable:
-  - [ ] **Authentication** -> Email/Password sign-in (and password reset email).
-  - [ ] **Cloud Firestore** -> Start in production mode, then deploy the rules from Section 6.
-  - [ ] **Firebase Storage** *(optional)* -> For product images and user avatars.
-- [ ] **Register Apps & Generate `firebase_options.dart`**:
-  - Run `dart pub global activate flutterfire_cli` and `flutterfire configure`.
-- [ ] **Add FlutterFire Dependencies** to `pubspec.yaml`:
-  - `firebase_core`
-  - `firebase_auth`
-  - `cloud_firestore`
-  - `firebase_storage` *(if uploading product/profile images)*
-- [ ] **Initialize Firebase in `lib/main.dart`**:
-  ```dart
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  ```
-- [ ] **Seed Initial Data**:
-  - [ ] Create the 4 role documents in `roles` (`admin`, `manager`, `staff`, `viewer`).
-  - [ ] Create your first Admin user in Firebase Auth + matching `users/{uid}` document (`role: "Admin"`, `isActive: true`).
-  - [ ] Create default warehouse documents in `warehouses` (`wh-main`, `wh-north`, `wh-south`).
-  - [ ] Create initial `dashboard_stats/global` document.
-- [ ] **Create Composite Indexes** from Section 5 before running filtered queries in the app.
+- [x] **Create Firebase Project** (`stockforgeeee`) in [Firebase Console](https://console.firebase.google.com/) and enable:
+  - [ ] **Authentication** -> Enable **Email/Password** sign-in (`https://console.firebase.google.com/project/stockforgeeee/authentication/providers`).
+  - [x] **Cloud Firestore** -> `(default)` database created and [firestore.rules](file:///d:/flutter_projects/new/firestore.rules) deployed.
+  - [ ] **Firebase Storage** *(optional)* -> Enable if uploading product images and user avatars.
+- [x] **Register Apps & Generate `firebase_options.dart`** (`lib/firebase_options.dart`, `android/app/google-services.json`, `ios/Runner/GoogleServiceInfo.plist`).
+- [x] **Add FlutterFire Dependencies** to `pubspec.yaml` (`firebase_core`, `cloud_firestore`, `firebase_auth`).
+- [x] **Initialize Firebase in `lib/main.dart`**.
+- [ ] **Seed Initial Data** (all 14 collections via `tool/seed_firestore.mjs`):
+  - [ ] Download Service Account JSON from `https://console.firebase.google.com/project/stockforgeeee/settings/serviceaccounts/adminsdk` into `d:\flutter_projects\new\` and run `node tool/seed_firestore.mjs`.
+  - [ ] Create your first Admin user in Firebase Auth (`Build -> Authentication -> Users`) and update/create the matching `users/{uid}` document (`role: "Admin"`, `isActive: true`).
+- [x] **Create Composite Indexes** from Section 5 (`firestore.indexes.json` deployed to `stockforgeeee`).

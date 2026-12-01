@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/widgets/app_dropdown.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/services/firestore_service.dart';
 
 class WarehouseSelector extends StatelessWidget {
   final String? selectedWarehouse;
@@ -9,25 +11,26 @@ class WarehouseSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppDropdown<String>(
-      label: 'Select Warehouse *',
-      hint: 'Choose warehouse location',
-      value: selectedWarehouse,
-      items: const [
-        DropdownMenuItem(
-          value: 'wh-main',
-          child: Text('Main Depot Warehouse (Zone A)'),
-        ),
-        DropdownMenuItem(
-          value: 'wh-north',
-          child: Text('North Distribution Center (Zone B)'),
-        ),
-        DropdownMenuItem(
-          value: 'wh-south',
-          child: Text('South Retail Store (Zone C)'),
-        ),
-      ],
-      onChanged: onChanged,
+    return StreamBuilder<List<Map<String, dynamic>>>(
+      stream: context.read<FirestoreService>().watch('warehouses'),
+      builder: (context, snapshot) {
+        final warehouses = snapshot.data ?? const [];
+        final items = warehouses
+            .map(
+              (warehouse) => DropdownMenuItem<String>(
+                value: warehouse['id'] as String?,
+                child: Text(warehouse['name'] as String? ?? 'Warehouse'),
+              ),
+            )
+            .toList();
+        return AppDropdown<String>(
+          label: 'Select Warehouse *',
+          hint: 'Choose warehouse location',
+          value: selectedWarehouse,
+          items: items,
+          onChanged: onChanged,
+        );
+      },
     );
   }
 }

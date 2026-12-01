@@ -8,10 +8,7 @@ import '../../../../shared/widgets/app_bottom_navigation.dart';
 class EditCustomerPage extends StatefulWidget {
   final Map<String, dynamic>? customer;
 
-  const EditCustomerPage({
-    super.key,
-    this.customer,
-  });
+  const EditCustomerPage({super.key, this.customer});
 
   @override
   State<EditCustomerPage> createState() => _EditCustomerPageState();
@@ -210,8 +207,10 @@ class _EditCustomerPageState extends State<EditCustomerPage> {
                             hintText: 'Select State',
                             value: _selectedState,
                             items: _states,
-                            onChanged: (v) => setState(() => _selectedState = v),
-                            validator: (v) => v == null ? 'Please select a state' : null,
+                            onChanged: (v) =>
+                                setState(() => _selectedState = v),
+                            validator: (v) =>
+                                v == null ? 'Please select a state' : null,
                           ),
                         ],
                       ),
@@ -267,7 +266,10 @@ class _EditCustomerPageState extends State<EditCustomerPage> {
                     onPressed: () => Navigator.pop(context),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: const Color(0xFF3E4942),
-                      side: const BorderSide(color: Color(0xFFBDCABF), width: 1.2),
+                      side: const BorderSide(
+                        color: Color(0xFFBDCABF),
+                        width: 1.2,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -330,7 +332,10 @@ class _EditCustomerPageState extends State<EditCustomerPage> {
           color: Color(0xFF9CA3AF),
           fontSize: 14,
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
+        ),
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
@@ -375,7 +380,10 @@ class _EditCustomerPageState extends State<EditCustomerPage> {
       ),
       icon: const Icon(Icons.keyboard_arrow_down, color: Color(0xFF3E4942)),
       decoration: InputDecoration(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 10,
+        ),
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(

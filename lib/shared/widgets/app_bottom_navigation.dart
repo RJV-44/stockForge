@@ -16,9 +16,7 @@ class AppBottomNavigation extends StatelessWidget {
       width: double.infinity,
       decoration: const BoxDecoration(
         color: Color(0xFFF7FAF7),
-        border: Border(
-          top: BorderSide(color: Color(0xFFE5E7EB), width: 1.0),
-        ),
+        border: Border(top: BorderSide(color: Color(0xFFE5E7EB), width: 1.0)),
       ),
       child: SafeArea(
         top: false,
@@ -97,11 +95,7 @@ class AppBottomNavigation extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  activeIcon,
-                  size: 20,
-                  color: const Color(0xFF003D25),
-                ),
+                Icon(activeIcon, size: 20, color: const Color(0xFF003D25)),
                 const SizedBox(height: 2),
                 Text(
                   label,
@@ -130,11 +124,7 @@ class AppBottomNavigation extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                inactiveIcon,
-                size: 20,
-                color: const Color(0xFF4B5563),
-              ),
+              Icon(inactiveIcon, size: 20, color: const Color(0xFF4B5563)),
               const SizedBox(height: 2),
               Text(
                 label,

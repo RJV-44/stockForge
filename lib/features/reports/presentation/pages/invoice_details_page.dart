@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/utils/helpers.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/services/firestore_service.dart';
+import '../../../../core/services/export_service.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
 
 class InvoiceDetailsPage extends StatefulWidget {
@@ -417,8 +420,24 @@ class _InvoiceDetailsPageState extends State<InvoiceDetailsPage> {
             SizedBox(
               height: 48,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  Helpers.showSnackBar(context, 'Invoice marked as paid');
+                onPressed: () async {
+                  try {
+                    await context
+                        .read<FirestoreService>()
+                        .update('invoices', 'INV-2023-001', {
+                          'paymentStatus': 'Paid',
+                          'paidAt': DateTime.now().toIso8601String(),
+                        });
+                    if (!mounted) return;
+                    Helpers.showSnackBar(context, 'Invoice marked as paid');
+                  } catch (error) {
+                    if (!mounted) return;
+                    Helpers.showSnackBar(
+                      context,
+                      'Unable to update invoice: $error',
+                      isError: true,
+                    );
+                  }
                 },
                 icon: const Icon(Icons.check_circle_outline, size: 20),
                 label: const Text(
@@ -445,10 +464,22 @@ class _InvoiceDetailsPageState extends State<InvoiceDetailsPage> {
             SizedBox(
               height: 48,
               child: OutlinedButton.icon(
-                onPressed: () {
+                onPressed: () async {
+                  await ExportService().exportPdf(
+                    fileName: 'invoice-INV-2023-001.pdf',
+                    title: 'Invoice INV-2023-001',
+                    rows: const [
+                      ['Product', 'Quantity', 'Amount'],
+                      ['Steel Rods (12mm)', '10', '\$1,000.00'],
+                      ['Heavy Duty Fasteners', '25', '\$250.00'],
+                      ['Concrete Anchors', '30', '\$450.00'],
+                      ['Grand Total', '', '\$1,836.00'],
+                    ],
+                  );
+                  if (!context.mounted) return;
                   Helpers.showSnackBar(
                     context,
-                    'Invoice downloaded successfully',
+                    'Invoice PDF prepared successfully',
                   );
                 },
                 icon: const Icon(Icons.download_rounded, size: 20),

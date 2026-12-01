@@ -27,7 +27,7 @@ void main() {
     expect(find.text('Sign In'), findsOneWidget);
     expect(find.text('Need help?'), findsOneWidget);
     expect(find.text('Contact your administrator.'), findsOneWidget);
-    expect(find.text('Version 1.0'), findsOneWidget);
+    expect(find.text('Version 1.0.0'), findsOneWidget);
   });
 
   testWidgets('LoginPage password visibility toggle works', (
@@ -47,9 +47,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: const LoginPage(),
-        routes: {
-          RouteNames.forgotPassword: (_) => const ForgotPasswordPage(),
-        },
+        routes: {RouteNames.forgotPassword: (_) => const ForgotPasswordPage()},
       ),
     );
 

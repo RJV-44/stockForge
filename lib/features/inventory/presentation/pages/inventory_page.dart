@@ -168,9 +168,7 @@ class _InventoryPageState extends State<InventoryPage> {
         backgroundColor: const Color(0xFF006C44),
         foregroundColor: Colors.white,
         elevation: 2,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         onPressed: () =>
             Navigator.pushNamed(context, RouteNames.stockAdjustment),
         child: const Icon(Icons.add, size: 28),

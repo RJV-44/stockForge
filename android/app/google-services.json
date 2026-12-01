@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "130605722230",
+    "project_id": "stockforgeeee",
+    "storage_bucket": "stockforgeeee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:130605722230:android:eda7c47fecb9c5d059cd57",
+        "android_client_info": {
+          "package_name": "com.example.hardware_management_system"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2E7KZz_tPsB0Y0AGFdTjowfGartw3Bc0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -145,11 +145,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),
-            child: const Icon(
-              Icons.add,
-              color: Colors.white,
-              size: 26,
-            ),
+            child: const Icon(Icons.add, color: Colors.white, size: 26),
           ),
         ),
       ),
@@ -202,10 +198,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,10 +231,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
           if (supplier['isPreferred'] == true) ...[
             const SizedBox(height: 6),
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 8,
-                vertical: 3,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                 color: const Color(0xFFD1FAE5),
                 borderRadius: BorderRadius.circular(6),
@@ -324,11 +314,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
           const SizedBox(height: 14),
 
           // Divider
-          const Divider(
-            color: Color(0xFFE5E7EB),
-            height: 1,
-            thickness: 1,
-          ),
+          const Divider(color: Color(0xFFE5E7EB), height: 1, thickness: 1),
           const SizedBox(height: 14),
 
           // Action Buttons: View & Edit
@@ -339,10 +325,7 @@ class _SuppliersPageState extends State<SuppliersPage> {
                   height: 44,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pushNamed(
-                        context,
-                        RouteNames.supplierDetails,
-                      );
+                      Navigator.pushNamed(context, RouteNames.supplierDetails);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF3CA474),
@@ -371,7 +354,8 @@ class _SuppliersPageState extends State<SuppliersPage> {
                     onPressed: () {
                       Navigator.pushNamed(
                         context,
-                        RouteNames.addSupplier,
+                        RouteNames.editSupplier,
+                        arguments: supplier,
                       );
                     },
                     style: ElevatedButton.styleFrom(

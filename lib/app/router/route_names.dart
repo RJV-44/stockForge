@@ -16,6 +16,7 @@ class RouteNames {
   static const String editCustomer = '/customers/edit';
   static const String customerDetails = '/customers/details';
   static const String addSupplier = '/suppliers/add';
+  static const String editSupplier = '/suppliers/edit';
   static const String inventory = '/inventory';
   static const String stockDetails = '/inventory/stock-details';
   static const String stockAdjustment = '/stock-adjustment';

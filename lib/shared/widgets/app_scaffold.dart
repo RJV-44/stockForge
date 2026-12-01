@@ -36,7 +36,8 @@ class AppScaffold extends StatelessWidget {
               elevation: 0,
               scrolledUnderElevation: 0,
               automaticallyImplyLeading: false,
-              leading: leading ??
+              leading:
+                  leading ??
                   (Navigator.canPop(context)
                       ? IconButton(
                           icon: const Icon(
@@ -77,10 +78,7 @@ class AppScaffold extends StatelessWidget {
       ),
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: bottomNavigationBar != null
-          ? SafeArea(
-              top: false,
-              child: bottomNavigationBar!,
-            )
+          ? SafeArea(top: false, child: bottomNavigationBar!)
           : null,
     );
   }

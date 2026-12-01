@@ -121,9 +121,7 @@ class _PurchaseOrdersPageState extends State<PurchaseOrdersPage> {
         backgroundColor: const Color(0xFF006C44),
         foregroundColor: Colors.white,
         elevation: 3,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         onPressed: () => Navigator.pushNamed(context, RouteNames.createOrder),
         child: const Icon(Icons.add, size: 28),
       ),
@@ -142,10 +140,12 @@ class _PurchaseOrdersPageState extends State<PurchaseOrdersPage> {
             const SizedBox(height: 16),
 
             // Purchase Order Cards
-            ..._purchaseOrders.map((order) => Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: _buildOrderCard(order),
-                )),
+            ..._purchaseOrders.map(
+              (order) => Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: _buildOrderCard(order),
+              ),
+            ),
           ],
         ),
       ),
@@ -158,10 +158,7 @@ class _PurchaseOrdersPageState extends State<PurchaseOrdersPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: const Color(0x99BDCABF),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0x99BDCABF), width: 1.0),
       ),
       child: TextField(
         controller: _searchController,
@@ -200,19 +197,12 @@ class _PurchaseOrdersPageState extends State<PurchaseOrdersPage> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: const Color(0xCCBDCABF),
-            width: 1.0,
-          ),
+          border: Border.all(color: const Color(0xCCBDCABF), width: 1.0),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: const [
-            Icon(
-              Icons.filter_list_rounded,
-              color: Color(0xFF181D19),
-              size: 18,
-            ),
+            Icon(Icons.filter_list_rounded, color: Color(0xFF181D19), size: 18),
             SizedBox(width: 6),
             Text(
               'Filter',
@@ -235,10 +225,7 @@ class _PurchaseOrdersPageState extends State<PurchaseOrdersPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: const Color(0x80BDCABF),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0x80BDCABF), width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -257,7 +244,10 @@ class _PurchaseOrdersPageState extends State<PurchaseOrdersPage> {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: order['statusBg'] as Color,
                   borderRadius: BorderRadius.circular(12),
@@ -353,10 +343,8 @@ class _PurchaseOrdersPageState extends State<PurchaseOrdersPage> {
                 child: SizedBox(
                   height: 44,
                   child: ElevatedButton(
-                    onPressed: () => Navigator.pushNamed(
-                      context,
-                      RouteNames.productDetails,
-                    ),
+                    onPressed: () =>
+                        Navigator.pushNamed(context, RouteNames.productDetails),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFD6E8FE),
                       foregroundColor: const Color(0xFF1E40AF),
@@ -381,10 +369,8 @@ class _PurchaseOrdersPageState extends State<PurchaseOrdersPage> {
                 child: SizedBox(
                   height: 44,
                   child: OutlinedButton(
-                    onPressed: () => Navigator.pushNamed(
-                      context,
-                      RouteNames.orderDetails,
-                    ),
+                    onPressed: () =>
+                        Navigator.pushNamed(context, RouteNames.orderDetails),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: const Color(0xFF374151),
                       side: const BorderSide(

@@ -4,19 +4,28 @@ import 'router/route_names.dart';
 import 'theme/app_theme.dart';
 import '../core/constants/app_constants.dart';
 import '../core/services/navigation_service.dart';
+import 'package:provider/provider.dart';
+import 'app_session.dart';
+import '../core/services/firestore_service.dart';
 
 class HardwareManagementApp extends StatelessWidget {
   const HardwareManagementApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppConstants.appName,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      navigatorKey: NavigationService.navigatorKey,
-      initialRoute: RouteNames.initial,
-      onGenerateRoute: AppRouter.generateRoute,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<AppSession>(create: (_) => AppSession()),
+        Provider<FirestoreService>(create: (_) => FirestoreService()),
+      ],
+      child: MaterialApp(
+        title: AppConstants.appName,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        navigatorKey: NavigationService.navigatorKey,
+        initialRoute: RouteNames.initial,
+        onGenerateRoute: AppRouter.generateRoute,
+      ),
     );
   }
 }

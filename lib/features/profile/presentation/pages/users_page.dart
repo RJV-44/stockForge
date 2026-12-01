@@ -88,10 +88,11 @@ class _UsersPageState extends State<UsersPage> {
 
   List<Map<String, dynamic>> get _filteredUsers {
     return _allUsers.where((user) {
-      final matchesRole = _selectedRoleFilter == 'All' ||
-          user['role'] == _selectedRoleFilter;
+      final matchesRole =
+          _selectedRoleFilter == 'All' || user['role'] == _selectedRoleFilter;
       final query = _searchController.text.toLowerCase().trim();
-      final matchesSearch = query.isEmpty ||
+      final matchesSearch =
+          query.isEmpty ||
           (user['name'] as String).toLowerCase().contains(query) ||
           (user['email'] as String).toLowerCase().contains(query);
       return matchesRole && matchesSearch;
@@ -145,7 +146,9 @@ class _UsersPageState extends State<UsersPage> {
                         color: isSelected
                             ? const Color(0xFF065F46)
                             : const Color(0xFF4B5563),
-                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.normal,
                       ),
                       onSelected: (selected) {
                         setState(() {
@@ -318,10 +321,7 @@ class _UsersPageState extends State<UsersPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -396,11 +396,7 @@ class _UsersPageState extends State<UsersPage> {
           const SizedBox(height: 12),
 
           // Divider
-          const Divider(
-            color: Color(0xFFF3F4F6),
-            height: 1,
-            thickness: 1,
-          ),
+          const Divider(color: Color(0xFFF3F4F6), height: 1, thickness: 1),
           const SizedBox(height: 10),
 
           // Action Buttons: View, Edit

@@ -79,35 +79,52 @@ class _CustomerDetailsPageState extends State<CustomerDetailsPage> {
                     label: 'Customer Name',
                     value: 'Global Hardware Supplies Ltd',
                   ),
-                  const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7EB)),
+                  const Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: Color(0xFFE5E7EB),
+                  ),
                   _buildDetailRow(
                     label: 'Phone Number',
                     value: '+1 (555) 123-4567',
                   ),
-                  const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7EB)),
+                  const Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: Color(0xFFE5E7EB),
+                  ),
                   _buildDetailRow(
                     label: 'Email Address',
                     value: 'contact@globalhw.com',
                   ),
-                  const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7EB)),
+                  const Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: Color(0xFFE5E7EB),
+                  ),
                   _buildDetailRow(
                     label: 'GST Number',
                     value: '22AAAAA0000A1Z5',
                   ),
-                  const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7EB)),
+                  const Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: Color(0xFFE5E7EB),
+                  ),
                   _buildDetailRow(
                     label: 'Address',
                     value: '123 Industrial Way, Suite 400',
                   ),
-                  const Divider(height: 1, thickness: 1, color: Color(0xFFE5E7EB)),
+                  const Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: Color(0xFFE5E7EB),
+                  ),
                   // City, State, Pincode row
                   Row(
                     children: [
                       Expanded(
-                        child: _buildDetailRow(
-                          label: 'City',
-                          value: 'Chicago',
-                        ),
+                        child: _buildDetailRow(label: 'City', value: 'Chicago'),
                       ),
                       Container(
                         width: 1,
@@ -229,10 +246,7 @@ class _CustomerDetailsPageState extends State<CustomerDetailsPage> {
               height: 48,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  Navigator.pushNamed(
-                    context,
-                    RouteNames.editCustomer,
-                  );
+                  Navigator.pushNamed(context, RouteNames.editCustomer);
                 },
                 icon: const Icon(Icons.edit_outlined, size: 18),
                 label: const Text(

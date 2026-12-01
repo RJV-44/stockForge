@@ -4,6 +4,8 @@ import '../../../../shared/widgets/app_bottom_navigation.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../core/utils/helpers.dart';
 import '../../../../core/utils/validators.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/services/firestore_service.dart';
 
 class AddProductPage extends StatefulWidget {
   const AddProductPage({super.key});
@@ -78,10 +80,43 @@ class _AddProductPageState extends State<AddProductPage> {
     }
   }
 
-  void _handleSave() {
+  Future<void> _handleSave() async {
     if (_formKey.currentState?.validate() ?? false) {
-      Helpers.showSnackBar(context, 'Product saved successfully');
-      Navigator.pop(context);
+      final stock = int.tryParse(_stockController.text) ?? 0;
+      final purchasePrice = double.tryParse(_purchasePriceController.text) ?? 0;
+      final sellingPrice = double.tryParse(_sellingPriceController.text) ?? 0;
+      try {
+        await context.read<FirestoreService>().create('products', {
+          'name': _nameController.text.trim(),
+          'nameLower': _nameController.text.trim().toLowerCase(),
+          'category': _selectedCategory,
+          'brand': _brandController.text.trim(),
+          'sku': _skuController.text.trim(),
+          'purchasePrice': purchasePrice,
+          'sellingPrice': sellingPrice,
+          'stockQuantity': stock,
+          'minStockLevel': 10,
+          'unit': 'units',
+          'status': stock == 0
+              ? 'Out of Stock'
+              : stock <= 10
+              ? 'Low Stock'
+              : 'In Stock',
+          'supplierName': _selectedSupplier ?? '',
+          'description': _descriptionController.text.trim(),
+          'imageUrl': '',
+        });
+        if (!mounted) return;
+        Helpers.showSnackBar(context, 'Product saved successfully');
+        Navigator.pop(context);
+      } catch (error) {
+        if (!mounted) return;
+        Helpers.showSnackBar(
+          context,
+          'Unable to save product: $error',
+          isError: true,
+        );
+      }
     }
   }
 
@@ -149,7 +184,8 @@ class _AddProductPageState extends State<AddProductPage> {
                           keyboardType: const TextInputType.numberWithOptions(
                             decimal: true,
                           ),
-                          validator: (v) => Validators.positiveNumber(v, 'Purchase price'),
+                          validator: (v) =>
+                              Validators.positiveNumber(v, 'Purchase price'),
                         ),
                       ],
                     ),
@@ -166,7 +202,8 @@ class _AddProductPageState extends State<AddProductPage> {
                           keyboardType: const TextInputType.numberWithOptions(
                             decimal: true,
                           ),
-                          validator: (v) => Validators.positiveNumber(v, 'Selling price'),
+                          validator: (v) =>
+                              Validators.positiveNumber(v, 'Selling price'),
                         ),
                       ],
                     ),
@@ -217,10 +254,7 @@ class _AddProductPageState extends State<AddProductPage> {
                   ),
                   child: const Text(
                     'Save Product',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -233,17 +267,17 @@ class _AddProductPageState extends State<AddProductPage> {
                   onPressed: () => Navigator.pop(context),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF3E4942),
-                    side: const BorderSide(color: Color(0xFFBDCABF), width: 1.2),
+                    side: const BorderSide(
+                      color: Color(0xFFBDCABF),
+                      width: 1.2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   child: const Text(
                     'Cancel',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),

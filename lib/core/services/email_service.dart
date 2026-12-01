@@ -25,11 +25,7 @@ class OtpSession {
   final DateTime expiresAt;
   final int attempts;
 
-  OtpSession({
-    required this.code,
-    required this.expiresAt,
-    this.attempts = 0,
-  });
+  OtpSession({required this.code, required this.expiresAt, this.attempts = 0});
 
   bool get isExpired => DateTime.now().isAfter(expiresAt);
 
@@ -79,10 +75,7 @@ class EmailService {
     final expiryTime = DateTime.now().add(const Duration(minutes: 10));
 
     // Store active session
-    _sessions[cleanEmail] = OtpSession(
-      code: otpCode,
-      expiresAt: expiryTime,
-    );
+    _sessions[cleanEmail] = OtpSession(code: otpCode, expiresAt: expiryTime);
 
     // If SMTP is not yet configured, provide seamless demo mode
     if (!EmailConfig.isConfigured) {
@@ -93,7 +86,9 @@ class EmailService {
       debugPrint('Recipient: $cleanEmail');
       debugPrint('Generated OTP Code: $otpCode');
       debugPrint('Expires At: $expiryTime (10 minutes)');
-      debugPrint('NOTE: To send real emails, configure lib/core/config/email_config.dart');
+      debugPrint(
+        'NOTE: To send real emails, configure lib/core/config/email_config.dart',
+      );
       debugPrint('====================================================');
 
       return EmailResult(
@@ -117,7 +112,9 @@ class EmailService {
 
       await send(message, smtpServer);
 
-      debugPrint('[StockForge OTP Service] Live email successfully sent to $cleanEmail');
+      debugPrint(
+        '[StockForge OTP Service] Live email successfully sent to $cleanEmail',
+      );
 
       return EmailResult(
         success: true,
@@ -132,7 +129,8 @@ class EmailService {
       }
       return EmailResult(
         success: false,
-        message: 'Failed to send email: ${e.message}. Please check SMTP configuration.',
+        message:
+            'Failed to send email: ${e.message}. Please check SMTP configuration.',
         code: otpCode,
       );
     } catch (e) {
@@ -157,7 +155,8 @@ class EmailService {
     if (session == null) {
       return const EmailResult(
         success: false,
-        message: 'No verification code requested for this email. Please request a code.',
+        message:
+            'No verification code requested for this email. Please request a code.',
       );
     }
 
@@ -173,7 +172,8 @@ class EmailService {
       _sessions.remove(cleanEmail);
       return const EmailResult(
         success: false,
-        message: 'Too many incorrect attempts. Please request a new verification code.',
+        message:
+            'Too many incorrect attempts. Please request a new verification code.',
       );
     }
 

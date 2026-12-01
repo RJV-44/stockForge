@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+
 import '../../../../app/router/route_names.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../shared/widgets/app_bottom_navigation.dart';
 
 class ProductDetailsPage extends StatefulWidget {
-  const ProductDetailsPage({super.key});
+  const ProductDetailsPage({super.key, this.product});
+
+  final Map<String, dynamic>? product;
 
   @override
   State<ProductDetailsPage> createState() => _ProductDetailsPageState();
@@ -37,6 +40,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final product =
+        widget.product ??
+        const <String, dynamic>{
+          'name': 'Precision Drill Set',
+          'category': 'Power Tools',
+          'status': 'In Stock',
+          'price': '\$189.00',
+          'stock': '42 units',
+        };
+
     return Scaffold(
       backgroundColor: const Color(0xFFF6FBF4),
       appBar: AppBar(
@@ -65,47 +78,31 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
-            // Card 1: Purchase Order Information
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: const Color(0xB2BDCABF),
-                  width: 1.0,
-                ),
+                border: Border.all(color: const Color(0x80BDCABF), width: 1),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Row: ID & Completed Badge
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text(
-                            'Purchase Order ID',
-                            style: TextStyle(
-                              fontFamily: AppTypography.primaryFont,
-                              fontSize: 12,
-                              color: Color(0xFF6B7280),
-                            ),
+                      Expanded(
+                        child: Text(
+                          product['name'] as String? ?? 'Unnamed Product',
+                          style: const TextStyle(
+                            fontFamily: AppTypography.primaryFont,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            color: Color(0xFF181D19),
                           ),
-                          SizedBox(height: 2),
-                          Text(
-                            '#PO-1024',
-                            style: TextStyle(
-                              fontFamily: AppTypography.primaryFont,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF181D19),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -115,11 +112,11 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                           color: const Color(0xFFE8F5E9),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: const Text(
-                          'Completed',
-                          style: TextStyle(
+                        child: Text(
+                          product['status'] as String? ?? 'In Stock',
+                          style: const TextStyle(
                             fontFamily: AppTypography.primaryFont,
-                            fontSize: 11.5,
+                            fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF2E7D32),
                           ),
@@ -127,334 +124,79 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
                     ],
                   ),
-                  _buildDivider(),
-
-                  // Supplier Name
-                  const Text(
-                    'Supplier Name',
-                    style: TextStyle(
-                      fontFamily: AppTypography.primaryFont,
-                      fontSize: 12,
-                      color: Color(0xFF6B7280),
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  const Text(
-                    'Global Hardware Solutions',
-                    style: TextStyle(
-                      fontFamily: AppTypography.primaryFont,
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF181D19),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Dates Row
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
-                            Text(
-                              'Order Date',
-                              style: TextStyle(
-                                fontFamily: AppTypography.primaryFont,
-                                fontSize: 12,
-                                color: Color(0xFF6B7280),
-                              ),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              '10/26/2023',
-                              style: TextStyle(
-                                fontFamily: AppTypography.primaryFont,
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF181D19),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
-                            Text(
-                              'Expected Delivery',
-                              style: TextStyle(
-                                fontFamily: AppTypography.primaryFont,
-                                fontSize: 12,
-                                color: Color(0xFF6B7280),
-                              ),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              '11/05/2023',
-                              style: TextStyle(
-                                fontFamily: AppTypography.primaryFont,
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF181D19),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  _buildDivider(),
-
-                  // Total Amount Row
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
-                      Expanded(
-                        child: Text(
-                          'Total Amount',
-                          style: TextStyle(
-                            fontFamily: AppTypography.primaryFont,
-                            fontSize: 13,
-                            color: Color(0xFF6B7280),
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '\$4,250.00',
-                        style: TextStyle(
-                          fontFamily: AppTypography.primaryFont,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF006C44),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-
-                  // Notes
-                  const Text(
-                    'Notes',
-                    style: TextStyle(
-                      fontFamily: AppTypography.primaryFont,
-                      fontSize: 12,
-                      color: Color(0xFF6B7280),
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  const Text(
-                    'Priority delivery requested for warehouse restocking.',
-                    style: TextStyle(
+                  const SizedBox(height: 4),
+                  Text(
+                    product['category'] as String? ?? 'Uncategorized',
+                    style: const TextStyle(
                       fontFamily: AppTypography.primaryFont,
                       fontSize: 13,
-                      fontStyle: FontStyle.italic,
-                      color: Color(0xFF4B5563),
+                      color: Color(0xFF6B7280),
                     ),
+                  ),
+                  const Divider(height: 28),
+                  _detailRow('SKU', product['sku'] as String? ?? 'DW-20V-MAX'),
+                  _detailRow('Brand', product['brand'] as String? ?? 'DeWalt'),
+                  _detailRow(
+                    'Purchase Price',
+                    product['purchasePrice'] as String? ?? '\$110.00',
+                  ),
+                  _detailRow(
+                    'Selling Price',
+                    product['price'] as String? ?? '\$189.00',
+                  ),
+                  _detailRow(
+                    'Current Stock',
+                    product['stock'] as String? ?? '42 units',
+                  ),
+                  _detailRow(
+                    'Minimum Stock',
+                    product['minStock'] as String? ?? '10 units',
+                  ),
+                  _detailRow(
+                    'Supplier',
+                    product['supplier'] as String? ??
+                        'Global Hardware Solutions',
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-
-            // Card 2: Ordered Products
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: const Color(0xB2BDCABF),
-                  width: 1.0,
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Ordered Products',
-                    style: TextStyle(
-                      fontFamily: AppTypography.primaryFont,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: Color(0xFF181D19),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pushNamed(
+                      context,
+                      RouteNames.editProduct,
+                      arguments: product,
                     ),
-                  ),
-                  const SizedBox(height: 14),
-
-                  // Item 1
-                  _buildOrderItem(
-                    name: 'Heavy Duty Drill',
-                    qtyPrice: 'Qty: 10 × \$250.00',
-                    total: '\$2,500.00',
-                  ),
-                  const SizedBox(height: 14),
-
-                  // Item 2
-                  _buildOrderItem(
-                    name: 'Steel Fasteners Box',
-                    qtyPrice: 'Qty: 50 × \$35.00',
-                    total: '\$1,750.00',
-                  ),
-                  const SizedBox(height: 14),
-
-                  // Dashed divider line
-                  Row(
-                    children: List.generate(
-                      40,
-                      (index) => Expanded(
-                        child: Container(
-                          color: index.isEven
-                              ? const Color(0xFFBDCABF)
-                              : Colors.transparent,
-                          height: 1,
-                        ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF006C44),
+                      minimumSize: const Size(0, 46),
+                      side: const BorderSide(color: Color(0xFF006C44)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-
-                  // Total Quantity
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
-                      Expanded(
-                        child: Text(
-                          'Total Quantity',
-                          style: TextStyle(
-                            fontFamily: AppTypography.primaryFont,
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF181D19),
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '60',
-                        style: TextStyle(
-                          fontFamily: AppTypography.primaryFont,
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF181D19),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-
-                  // Grand Total
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
-                      Expanded(
-                        child: Text(
-                          'Grand Total',
-                          style: TextStyle(
-                            fontFamily: AppTypography.primaryFont,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF181D19),
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '\$4,250.00',
-                        style: TextStyle(
-                          fontFamily: AppTypography.primaryFont,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF006C44),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            // Action 1: Edit Purchase Order
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: ElevatedButton(
-                onPressed: () =>
-                    Navigator.pushNamed(context, RouteNames.orderDetails),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF006C44),
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    child: const Text('Edit Product'),
                   ),
                 ),
-                child: const Text(
-                  'Edit Purchase Order',
-                  style: TextStyle(
-                    fontFamily: AppTypography.primaryFont,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-
-            // Action 2: Delete Purchase Order
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: OutlinedButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Delete purchase order requested'),
-                      duration: Duration(seconds: 2),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: _confirmDelete,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFDC2626),
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size(0, 46),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
-                  );
-                },
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFFDC2626),
-                  side: const BorderSide(color: Color(0xFFDC2626), width: 1.0),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+                    child: const Text('Delete Product'),
                   ),
                 ),
-                child: const Text(
-                  'Delete Purchase Order',
-                  style: TextStyle(
-                    fontFamily: AppTypography.primaryFont,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-
-            // Action 3: Back
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: OutlinedButton(
-                onPressed: () => Navigator.maybePop(context),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF4B5563),
-                  side: const BorderSide(color: Color(0xCCBDCABF), width: 1.0),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                child: const Text(
-                  'Back',
-                  style: TextStyle(
-                    fontFamily: AppTypography.primaryFont,
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+              ],
             ),
           ],
         ),
@@ -462,60 +204,63 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     );
   }
 
-  Widget _buildOrderItem({
-    required String name,
-    required String qtyPrice,
-    required String total,
-  }) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name,
-                style: const TextStyle(
-                  fontFamily: AppTypography.primaryFont,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF181D19),
-                ),
+  Widget _detailRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 118,
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontFamily: AppTypography.primaryFont,
+                fontSize: 12,
+                color: Color(0xFF6B7280),
               ),
-              const SizedBox(height: 2),
-              Text(
-                qtyPrice,
-                style: const TextStyle(
-                  fontFamily: AppTypography.primaryFont,
-                  fontSize: 12,
-                  color: Color(0xFF6B7280),
-                ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: const TextStyle(
+                fontFamily: AppTypography.primaryFont,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF181D19),
               ),
-            ],
+            ),
           ),
-        ),
-        Text(
-          total,
-          style: const TextStyle(
-            fontFamily: AppTypography.primaryFont,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF181D19),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
-  Widget _buildDivider() {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 10),
-      child: Divider(
-        height: 1,
-        thickness: 1,
-        color: Color(0xFFE5E7EB),
+  Future<void> _confirmDelete() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete Product'),
+        content: const Text('Are you sure you want to delete this product?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Delete'),
+          ),
+        ],
       ),
     );
+    if (!mounted) return;
+    if (confirmed == true) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Product deleted')));
+      Navigator.maybePop(context);
+    }
   }
 }

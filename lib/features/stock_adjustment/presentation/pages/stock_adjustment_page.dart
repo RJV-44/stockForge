@@ -6,6 +6,8 @@ import '../widgets/product_selector.dart';
 import '../widgets/warehouse_selector.dart';
 import '../widgets/quantity_field.dart';
 import '../widgets/adjustment_reason_field.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/services/firestore_service.dart';
 
 class StockAdjustmentPage extends StatefulWidget {
   const StockAdjustmentPage({super.key});
@@ -18,8 +20,8 @@ class _StockAdjustmentPageState extends State<StockAdjustmentPage> {
   final _formKey = GlobalKey<FormState>();
   final _qtyController = TextEditingController();
   final _reasonController = TextEditingController();
-  String? _selectedProduct = 'DW-20V';
-  String? _selectedWarehouse = 'wh-main';
+  String? _selectedProduct;
+  String? _selectedWarehouse;
   String? _selectedAdjustmentType = 'add';
 
   final List<DropdownMenuItem<String>> _adjustmentTypes = const [
@@ -39,10 +41,36 @@ class _StockAdjustmentPageState extends State<StockAdjustmentPage> {
     super.dispose();
   }
 
-  void _handleSubmit() {
+  Future<void> _handleSubmit() async {
     if (_formKey.currentState?.validate() ?? false) {
-      Helpers.showSnackBar(context, 'Stock adjusted successfully');
-      Navigator.pop(context);
+      final quantity = int.tryParse(_qtyController.text) ?? 0;
+      if (quantity <= 0) {
+        Helpers.showSnackBar(
+          context,
+          'Quantity must be greater than zero',
+          isError: true,
+        );
+        return;
+      }
+      try {
+        await context.read<FirestoreService>().adjustStock(
+          productId: _selectedProduct!,
+          warehouseId: _selectedWarehouse!,
+          quantity: quantity,
+          adjustmentType: _selectedAdjustmentType!,
+          reason: _reasonController.text.trim(),
+        );
+        if (!mounted) return;
+        Helpers.showSnackBar(context, 'Stock adjusted successfully');
+        Navigator.pop(context);
+      } catch (error) {
+        if (!mounted) return;
+        Helpers.showSnackBar(
+          context,
+          'Unable to adjust stock: $error',
+          isError: true,
+        );
+      }
     }
   }
 

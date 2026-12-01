@@ -4,14 +4,12 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/utils/helpers.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class ResetPasswordPage extends StatefulWidget {
   final String? email;
 
-  const ResetPasswordPage({
-    super.key,
-    this.email,
-  });
+  const ResetPasswordPage({super.key, this.email});
 
   @override
   State<ResetPasswordPage> createState() => _ResetPasswordPageState();
@@ -33,7 +31,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
     super.dispose();
   }
 
-  void _handleReset() {
+  Future<void> _handleReset() async {
     if (_formKey.currentState?.validate() ?? false) {
       if (_passwordController.text != _confirmPasswordController.text) {
         Helpers.showSnackBar(context, 'Passwords do not match', isError: true);
@@ -41,20 +39,45 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
       }
 
       setState(() => _isLoading = true);
-      Future.delayed(const Duration(milliseconds: 900), () {
-        if (mounted) {
-          setState(() => _isLoading = false);
+      try {
+        final user = FirebaseAuth.instance.currentUser;
+        if (user == null) {
+          await FirebaseAuth.instance.sendPasswordResetEmail(
+            email: widget.email ?? '',
+          );
+          if (!mounted) return;
           Helpers.showSnackBar(
             context,
-            'Password has been reset successfully! Please sign in.',
+            'Password reset link sent. Use the link from your email.',
           );
           Navigator.pushNamedAndRemoveUntil(
             context,
             RouteNames.login,
-            (r) => false,
+            (route) => false,
           );
+          return;
         }
-      });
+        await user.updatePassword(_passwordController.text);
+        if (!mounted) return;
+        Helpers.showSnackBar(
+          context,
+          'Password has been reset successfully! Please sign in.',
+        );
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          RouteNames.login,
+          (route) => false,
+        );
+      } on FirebaseAuthException catch (error) {
+        if (!mounted) return;
+        Helpers.showSnackBar(
+          context,
+          error.message ?? 'Unable to reset password',
+          isError: true,
+        );
+      } finally {
+        if (mounted) setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -84,7 +107,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 28.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24.0,
+              vertical: 28.0,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
               child: Form(
@@ -184,7 +210,9 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                             size: 20,
                           ),
                           onPressed: () {
-                            setState(() => _obscurePassword = !_obscurePassword);
+                            setState(
+                              () => _obscurePassword = !_obscurePassword,
+                            );
                           },
                         ),
                         filled: true,
@@ -283,8 +311,10 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                             size: 20,
                           ),
                           onPressed: () {
-                            setState(() =>
-                                _obscureConfirmPassword = !_obscureConfirmPassword);
+                            setState(
+                              () => _obscureConfirmPassword =
+                                  !_obscureConfirmPassword,
+                            );
                           },
                         ),
                         filled: true,

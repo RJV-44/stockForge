@@ -1,4 +1,6 @@
-   import '../models/user_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
   Future<UserModel> login(String email, String password);
@@ -8,30 +10,48 @@ abstract class AuthRemoteDataSource {
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
+  AuthRemoteDataSourceImpl({FirebaseAuth? firebaseAuth})
+    : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
+
+  final FirebaseAuth _firebaseAuth;
+
   @override
   Future<UserModel> login(String email, String password) async {
-    // Simulated remote API response
-    await Future.delayed(const Duration(milliseconds: 500));
-    return UserModel(
-      id: 'USR-001',
-      name: 'Admin User',
+    final credential = await _firebaseAuth.signInWithEmailAndPassword(
       email: email,
+      password: password,
+    );
+    final user = credential.user;
+    if (user == null) {
+      throw FirebaseAuthException(
+        code: 'user-not-found',
+        message: 'Unable to retrieve the authenticated user.',
+      );
+    }
+    return UserModel(
+      id: user.uid,
+      name:
+          user.displayName ?? user.email?.split('@').first ?? 'StockForge User',
+      email: user.email ?? email,
       role: 'Administrator',
     );
   }
 
   @override
   Future<void> logout() async {
-    await Future.delayed(const Duration(milliseconds: 300));
+    await _firebaseAuth.signOut();
   }
 
   @override
   Future<void> forgotPassword(String email) async {
-    await Future.delayed(const Duration(milliseconds: 500));
+    await _firebaseAuth.sendPasswordResetEmail(email: email);
   }
 
   @override
   Future<void> resetPassword(String token, String newPassword) async {
-    await Future.delayed(const Duration(milliseconds: 500));
+    await _firebaseAuth.confirmPasswordReset(
+      code: token,
+      newPassword: newPassword,
+    );
   }
 }

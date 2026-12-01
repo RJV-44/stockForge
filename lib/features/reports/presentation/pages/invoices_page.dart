@@ -199,10 +199,7 @@ class _InvoicesPageState extends State<InvoicesPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFFE5E7EB),
-          width: 1.0,
-        ),
+        border: Border.all(color: const Color(0xFFE5E7EB), width: 1.0),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,11 +278,7 @@ class _InvoicesPageState extends State<InvoicesPage> {
           const SizedBox(height: 14),
 
           // Divider
-          const Divider(
-            color: Color(0xFFE5E7EB),
-            height: 1,
-            thickness: 1,
-          ),
+          const Divider(color: Color(0xFFE5E7EB), height: 1, thickness: 1),
           const SizedBox(height: 14),
 
           // Action Buttons: View & Download
@@ -296,10 +289,7 @@ class _InvoicesPageState extends State<InvoicesPage> {
                   height: 44,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pushNamed(
-                        context,
-                        RouteNames.invoiceDetails,
-                      );
+                      Navigator.pushNamed(context, RouteNames.invoiceDetails);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFEFF6FF),

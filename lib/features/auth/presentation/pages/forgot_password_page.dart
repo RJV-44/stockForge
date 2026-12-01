@@ -5,6 +5,7 @@ import '../../../../app/theme/app_typography.dart';
 import '../../../../core/services/email_service.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/utils/helpers.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -29,27 +30,25 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       final email = _emailController.text.trim();
       setState(() => _isLoading = true);
 
-      final result = await EmailService.instance.sendOtpEmail(email);
+      var result = await EmailService.instance.sendOtpEmail(email);
+      try {
+        await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+      } on FirebaseAuthException catch (_) {
+        // Demo OTP remains available for local/test flows.
+      }
 
       if (!mounted) return;
       setState(() => _isLoading = false);
 
       if (result.success) {
-        Helpers.showSnackBar(
-          context,
-          'Verification code sent to $email',
-        );
+        Helpers.showSnackBar(context, 'Verification code sent to $email');
         Navigator.pushNamed(
           context,
           RouteNames.otpVerification,
           arguments: email,
         );
       } else {
-        Helpers.showSnackBar(
-          context,
-          result.message,
-          isError: true,
-        );
+        Helpers.showSnackBar(context, result.message, isError: true);
       }
     }
   }
@@ -80,7 +79,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 28.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24.0,
+              vertical: 28.0,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 400),
               child: Form(

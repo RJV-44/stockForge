@@ -4,6 +4,8 @@ import '../../../../shared/widgets/app_bottom_navigation.dart';
 import '../../../../app/router/route_names.dart';
 import '../../../../core/utils/helpers.dart';
 import '../../../../core/utils/validators.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/services/firestore_service.dart';
 
 class CreateOrderPage extends StatefulWidget {
   const CreateOrderPage({super.key});
@@ -14,7 +16,10 @@ class CreateOrderPage extends StatefulWidget {
 
 class _CreateOrderPageState extends State<CreateOrderPage> {
   final _formKey = GlobalKey<FormState>();
-  final _orderDateController = TextEditingController(text: '10/27/2023');
+  final _orderDateController = TextEditingController(
+    text:
+        '${DateTime.now().month.toString().padLeft(2, '0')}/${DateTime.now().day.toString().padLeft(2, '0')}/${DateTime.now().year}',
+  );
   final _deliveryDateController = TextEditingController();
   final _quantityController = TextEditingController(text: '0');
   final _unitPriceController = TextEditingController(text: '0.00');
@@ -70,11 +75,55 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
     }
   }
 
-  void _handleSave() {
+  Future<void> _handleSave() async {
     if (_formKey.currentState?.validate() ?? false) {
-      Helpers.showSnackBar(context, 'Purchase order saved successfully');
-      Navigator.pop(context);
+      final quantity = int.tryParse(_quantityController.text) ?? 0;
+      final unitPrice = double.tryParse(_unitPriceController.text) ?? 0;
+      final subtotal = quantity * unitPrice;
+      try {
+        await context.read<FirestoreService>().create('purchase_orders', {
+          'supplierName': _selectedSupplier,
+          'orderDate': _orderDateController.text,
+          'expectedDelivery': _deliveryDateController.text,
+          'status': 'Draft',
+          'lineItems': [
+            {
+              'productName': _selectedProduct,
+              'quantity': quantity,
+              'unitPrice': unitPrice,
+              'subtotal': subtotal,
+            },
+          ],
+          'subtotal': subtotal,
+          'discount': 0,
+          'tax': subtotal * 0.08,
+          'grandTotal': subtotal * 1.08,
+          'notes': _notesController.text.trim(),
+        });
+        if (!mounted) return;
+        Helpers.showSnackBar(context, 'Purchase order saved successfully');
+        Navigator.pop(context);
+      } catch (error) {
+        if (!mounted) return;
+        Helpers.showSnackBar(
+          context,
+          'Unable to save purchase order: $error',
+          isError: true,
+        );
+      }
     }
+  }
+
+  Future<void> _pickDate(TextEditingController controller) async {
+    final selected = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2100),
+    );
+    if (selected == null) return;
+    controller.text =
+        '${selected.month.toString().padLeft(2, '0')}/${selected.day.toString().padLeft(2, '0')}/${selected.year}';
   }
 
   @override
@@ -135,7 +184,10 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                         _buildTextField(
                           controller: _orderDateController,
                           hintText: '10/27/2023',
-                          validator: (v) => Validators.required(v, 'Order date'),
+                          readOnly: true,
+                          onTap: () => _pickDate(_orderDateController),
+                          validator: (v) =>
+                              Validators.required(v, 'Order date'),
                         ),
                       ],
                     ),
@@ -149,7 +201,10 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                         _buildTextField(
                           controller: _deliveryDateController,
                           hintText: 'mm/dd/yyyy',
-                          validator: (v) => Validators.required(v, 'Delivery date'),
+                          readOnly: true,
+                          onTap: () => _pickDate(_deliveryDateController),
+                          validator: (v) =>
+                              Validators.required(v, 'Delivery date'),
                         ),
                       ],
                     ),
@@ -180,7 +235,8 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                           controller: _quantityController,
                           hintText: '0',
                           keyboardType: TextInputType.number,
-                          validator: (v) => Validators.positiveNumber(v, 'Quantity'),
+                          validator: (v) =>
+                              Validators.positiveNumber(v, 'Quantity'),
                         ),
                       ],
                     ),
@@ -197,7 +253,8 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                           keyboardType: const TextInputType.numberWithOptions(
                             decimal: true,
                           ),
-                          validator: (v) => Validators.positiveNumber(v, 'Unit price'),
+                          validator: (v) =>
+                              Validators.positiveNumber(v, 'Unit price'),
                         ),
                       ],
                     ),
@@ -222,10 +279,7 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                   icon: const Icon(Icons.save_outlined, size: 20),
                   label: const Text(
                     'Save Purchase Order',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF48A870),
@@ -246,17 +300,17 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
                   onPressed: () => Navigator.pop(context),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: const Color(0xFF3E4942),
-                    side: const BorderSide(color: Color(0xFFBDCABF), width: 1.2),
+                    side: const BorderSide(
+                      color: Color(0xFFBDCABF),
+                      width: 1.2,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   child: const Text(
                     'Cancel',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -288,12 +342,16 @@ class _CreateOrderPageState extends State<CreateOrderPage> {
     int maxLines = 1,
     TextInputType keyboardType = TextInputType.text,
     String? Function(String?)? validator,
+    bool readOnly = false,
+    VoidCallback? onTap,
   }) {
     return TextFormField(
       controller: controller,
       maxLines: maxLines,
       keyboardType: keyboardType,
       validator: validator,
+      readOnly: readOnly,
+      onTap: onTap,
       style: const TextStyle(fontSize: 14, color: Color(0xFF181D19)),
       decoration: InputDecoration(
         hintText: hintText,

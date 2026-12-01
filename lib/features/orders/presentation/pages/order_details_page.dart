@@ -22,14 +22,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
   ];
 
   final List<Map<String, String>> _lineItems = [
-    {
-      'product': 'Industrial Steel Bearings (Model X)',
-      'sku': 'BRG-X-109',
-    },
-    {
-      'product': 'Heavy Duty Lubricant 5Gal',
-      'sku': 'LUB-HD-5G',
-    },
+    {'product': 'Industrial Steel Bearings (Model X)', 'sku': 'BRG-X-109'},
+    {'product': 'Heavy Duty Lubricant 5Gal', 'sku': 'LUB-HD-5G'},
   ];
 
   @override
@@ -85,9 +79,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
           color: Colors.white,
-          border: Border(
-            top: BorderSide(color: Color(0xFFE5E7EB), width: 1.0),
-          ),
+          border: Border(top: BorderSide(color: Color(0xFFE5E7EB), width: 1.0)),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: SafeArea(
@@ -528,15 +520,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                     valueColor: const Color(0xFF006C44),
                   ),
                   const SizedBox(height: 10),
-                  _buildSummaryRow(
-                    label: 'Tax (8.5%)',
-                    value: '\$176.51',
-                  ),
+                  _buildSummaryRow(label: 'Tax (8.5%)', value: '\$176.51'),
                   const SizedBox(height: 10),
-                  _buildSummaryRow(
-                    label: 'Shipping',
-                    value: '\$250.00',
-                  ),
+                  _buildSummaryRow(label: 'Shipping', value: '\$250.00'),
                   const SizedBox(height: 14),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
